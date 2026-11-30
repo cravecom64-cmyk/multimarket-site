@@ -7413,7 +7413,8 @@
           "/products/ny27/zhovtyy-bilyy-2-c5f9.jpg",
           "/products/ny27/zhovtyy-bilyy-3-c5f9.jpg",
           "/products/ny27/zhovtyy-bilyy-4-c5f9.jpg"
-        ]
+        ],
+        "soldOut": true
       },
       {
         "name": "Білий",

@@ -6706,7 +6706,8 @@
           "/products/ny22/multykolir-zelenyy-1-349a.jpg",
           "/products/ny22/multykolir-zelenyy-2-349a.jpg",
           "/products/ny22/multykolir-zelenyy-3-349a.jpg"
-        ]
+        ],
+        "soldOut": true
       },
       {
         "name": "Білий",

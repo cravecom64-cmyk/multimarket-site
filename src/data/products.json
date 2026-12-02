@@ -9344,5 +9344,103 @@
     ],
     "categoryName": "Новорічні товари",
     "searchKeywords": "гірлянда хвойна лапа 50 м, гирлянда хвойная лапа, роса 1000 led, щільна гірлянда на ялинку"
+  },
+  {
+    "id": "ny45",
+    "name": "Гірлянда-нитка Роса «Хвойна лапа» 100 м, 2000 LED з пультом, IP65",
+    "slug": "girlyanda-rosa-khvoina-lapa-100m-2000-led",
+    "emoji": "✨",
+    "image": "/products/ny45/zhovtyy-zelenyy-1-2ab9.jpg",
+    "colors": [
+      {
+        "name": "Жовтий",
+        "hex": "#FFC107",
+        "wire": "Зелений",
+        "wireHex": "#2E7D32",
+        "image": "/products/ny45/zhovtyy-zelenyy-1-2ab9.jpg",
+        "images": [
+          "/products/ny45/zhovtyy-zelenyy-1-2ab9.jpg",
+          "/products/ny45/zhovtyy-zelenyy-2-2ab9.jpg",
+          "/products/ny45/zhovtyy-zelenyy-3-2ab9.jpg",
+          "/products/ny45/zhovtyy-zelenyy-4-2ab9.jpg",
+          "/products/ny45/zhovtyy-zelenyy-5-2ab9.jpg",
+          "/products/ny45/zhovtyy-zelenyy-6-2ab9.jpg"
+        ]
+      },
+      {
+        "name": "Білий",
+        "hex": "#F5F5F0",
+        "wire": "Зелений",
+        "wireHex": "#2E7D32",
+        "image": "/products/ny45/bilyy-zelenyy-1-2ab9.jpg",
+        "images": [
+          "/products/ny45/bilyy-zelenyy-1-2ab9.jpg",
+          "/products/ny45/bilyy-zelenyy-2-2ab9.jpg",
+          "/products/ny45/bilyy-zelenyy-3-2ab9.jpg",
+          "/products/ny45/bilyy-zelenyy-4-2ab9.jpg",
+          "/products/ny45/bilyy-zelenyy-5-2ab9.jpg",
+          "/products/ny45/bilyy-zelenyy-6-2ab9.jpg"
+        ]
+      },
+      {
+        "name": "Мультиколір",
+        "hex": "#8B5CF6",
+        "wire": "Зелений",
+        "wireHex": "#2E7D32",
+        "image": "/products/ny45/multykolir-zelenyy-1-2ab9.jpg",
+        "images": [
+          "/products/ny45/multykolir-zelenyy-1-2ab9.jpg",
+          "/products/ny45/multykolir-zelenyy-2-2ab9.jpg",
+          "/products/ny45/multykolir-zelenyy-3-2ab9.jpg",
+          "/products/ny45/multykolir-zelenyy-4-2ab9.jpg",
+          "/products/ny45/multykolir-zelenyy-5-2ab9.jpg",
+          "/products/ny45/multykolir-zelenyy-6-2ab9.jpg",
+          "/products/ny45/multykolir-zelenyy-7-2ab9.jpg"
+        ]
+      }
+    ],
+    "price": 2499,
+    "specs": {
+      "Форма": "пучки світлодіодів («хвойна лапа»)",
+      "Довжина": "100 м",
+      "Живлення": "мережа 220 В",
+      "Керування": "пульт ДУ",
+      "Кількість LED": "2000 шт",
+      "Колір світіння": "на вибір",
+      "Ступінь захисту": "IP65"
+    },
+    "badges": [
+      "🎄 Новинка"
+    ],
+    "rating": 0,
+    "season": "Осінь-Зима",
+    "buyPrice": 1749,
+    "category": "newyear",
+    "features": [
+      "2000 LED на 100 м — 20 LED на метр",
+      "Щільне об'ємне світіння, як пухнасті гілки",
+      "Пульт, режими світіння з ефектом спалаху",
+      "Захист IP65 — і для вулиці, і для дому",
+      "Від мережі 220 В"
+    ],
+    "oldPrice": 3249,
+    "shortDesc": "Щільна гірлянда «Хвойна лапа»: 2000 світлодіодів-крапельок на 100 м — у 2× більше світла, ніж у звичайної нитки. Пульт, IP65, на велику вуличну ялинку, кілька дерев чи фасад.",
+    "usageTips": [
+      "Обвивайте дерево від стовбура до кінців гілок і назад — так пучки розподіляться рівномірно",
+      "Розмотуйте котушку поступово по ходу монтажу"
+    ],
+    "bundleWith": [
+      "ny44",
+      "ny29"
+    ],
+    "orderCount": 0,
+    "description": "«Хвойна лапа» — гірлянда для тих, кому звичайної нитки замало. Світлодіоди розташовані пучками на коротких відгалуженнях, тож на кожен метр припадає 20 LED — удвічі більше, ніж у класичної «Роси». Ялинка чи дерево світяться щільно й об'ємно, без темних проміжків.\n\n100 метрів вистачає на велику вуличну ялинку, кілька дерев чи фасад. Пульт дає режими світіння, серед них — ефект спалаху (флеш). Захист IP65, тож гірлянду можна використовувати й на вулиці.\n\nОберіть колір дроту та колір світіння.",
+    "reviewCount": 0,
+    "safetyNotes": [
+      "Місце підключення до розетки має бути захищене від води",
+      "Не вмикайте гірлянду, змотану в котушку: розмотайте її повністю"
+    ],
+    "categoryName": "Новорічні товари",
+    "searchKeywords": "гірлянда хвойна лапа 100 м, гирлянда хвойная лапа, роса 2000 led, щільна гірлянда на ялинку"
   }
 ]

@@ -8788,5 +8788,112 @@
     ],
     "isHidden": true,
     "hiddenReason": "out_of_stock"
+  },
+  {
+    "id": "ny40",
+    "name": "Вулична гірлянда 100 м, 1000 LED на сонячній батареї та від мережі, пульт, IP65",
+    "slug": "girlyanda-vulychna-na-sonyachniy-batareyi-100m-1000-led",
+    "emoji": "✨",
+    "image": "/products/ny40/zhovtyy-chornyy-1-9f39.jpg",
+    "colors": [
+      {
+        "name": "Жовтий",
+        "hex": "#FFC107",
+        "wire": "Чорний",
+        "wireHex": "#1F1F1F",
+        "image": "/products/ny40/zhovtyy-chornyy-1-9f39.jpg",
+        "images": [
+          "/products/ny40/zhovtyy-chornyy-1-9f39.jpg",
+          "/products/ny40/zhovtyy-chornyy-2-9f39.jpg",
+          "/products/ny40/zhovtyy-chornyy-3-9f39.jpg",
+          "/products/ny40/zhovtyy-chornyy-4-9f39.jpg"
+        ]
+      },
+      {
+        "name": "Білий",
+        "hex": "#F5F5F0",
+        "wire": "Чорний",
+        "wireHex": "#1F1F1F",
+        "image": "/products/ny40/bilyy-chornyy-1-9f39.jpg",
+        "images": [
+          "/products/ny40/bilyy-chornyy-1-9f39.jpg",
+          "/products/ny40/bilyy-chornyy-2-9f39.jpg",
+          "/products/ny40/bilyy-chornyy-3-9f39.jpg",
+          "/products/ny40/bilyy-chornyy-4-9f39.jpg"
+        ]
+      },
+      {
+        "name": "Синій",
+        "hex": "#2563EB",
+        "wire": "Чорний",
+        "wireHex": "#1F1F1F",
+        "image": "/products/ny40/syniy-chornyy-1-9f39.jpg",
+        "images": [
+          "/products/ny40/syniy-chornyy-1-9f39.jpg",
+          "/products/ny40/syniy-chornyy-2-9f39.jpg",
+          "/products/ny40/syniy-chornyy-3-9f39.jpg",
+          "/products/ny40/syniy-chornyy-4-9f39.jpg",
+          "/products/ny40/syniy-chornyy-5-9f39.jpg",
+          "/products/ny40/syniy-chornyy-6-9f39.jpg"
+        ]
+      },
+      {
+        "name": "Мультиколір",
+        "hex": "#8B5CF6",
+        "wire": "Чорний",
+        "wireHex": "#1F1F1F",
+        "image": "/products/ny40/multykolir-chornyy-1-9f39.jpg",
+        "images": [
+          "/products/ny40/multykolir-chornyy-1-9f39.jpg",
+          "/products/ny40/multykolir-chornyy-2-9f39.jpg",
+          "/products/ny40/multykolir-chornyy-3-9f39.jpg",
+          "/products/ny40/multykolir-chornyy-4-9f39.jpg",
+          "/products/ny40/multykolir-chornyy-5-9f39.jpg"
+        ]
+      }
+    ],
+    "price": 2199,
+    "specs": {
+      "Довжина": "100 м",
+      "Живлення": "сонячна панель / мережа 220 В",
+      "Керування": "пульт ДУ та кнопка, 8 режимів",
+      "Крок між LED": "≈9 см",
+      "Колір дроту": "чорний",
+      "Кількість LED": "1000 шт",
+      "Колір світіння": "на вибір",
+      "Ступінь захисту": "IP65"
+    },
+    "badges": [
+      "🎄 Новинка"
+    ],
+    "rating": 0,
+    "season": "Осінь-Зима",
+    "buyPrice": 1537,
+    "category": "newyear",
+    "features": [
+      "Працює від сонячної панелі — світить під час відключень",
+      "Також від мережі 220 В, якщо мало сонця",
+      "100 м і 1000 LED — на кілька дерев або паркан",
+      "Пульт і 8 режимів",
+      "Захист IP65 — дощ і сніг не страшні"
+    ],
+    "oldPrice": 2859,
+    "shortDesc": "Вулична нитка на 100 м, яка світить і від сонячної панелі, і від розетки: 1000 LED, пульт, 8 режимів, IP65. Двір світиться навіть під час відключень.",
+    "usageTips": [
+      "Встановіть сонячну панель на найсвітлішому місці — південна сторона, без тіні від дерев і даху",
+      "Перший раз дайте панелі зарядитися повний сонячний день"
+    ],
+    "bundleWith": [
+      "ny35",
+      "ny46"
+    ],
+    "orderCount": 0,
+    "description": "Ця гірлянда розв'язує головну проблему зимових свят в Україні: двір і ялинка світяться навіть тоді, коли вимкнули світло. Удень сонячна панель накопичує енергію, а ввечері гірлянда вмикається сама — без розетки й подовжувачів. Якщо сонця мало, її можна живити від звичайної мережі 220 В.\n\n100 метрів і 1000 світлодіодів з кроком ≈9 см вистачить, щоб обвити кілька дерев, прикрасити паркан, фасад, альтанку чи терасу. Чорний дріт майже непомітний на гілках і темних поверхнях удень.\n\n8 режимів світіння перемикаються пультом або кнопкою. Захист IP65 — гірлянда не боїться дощу, снігу й пилу. Оберіть колір світіння: теплий жовтий, білий, синій або мультиколір.",
+    "reviewCount": 0,
+    "safetyNotes": [
+      "Блок живлення від мережі ховайте від прямого дощу та снігу"
+    ],
+    "categoryName": "Новорічні товари",
+    "searchKeywords": "гірлянда на сонячній батареї, вулична гірлянда 100 м, гирлянда на солнечной батарее, solar гірлянда, гірлянда без світла, для блекауту, SB1000L100MBY"
   }
 ]

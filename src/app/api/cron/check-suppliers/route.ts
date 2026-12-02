@@ -4,6 +4,7 @@ import { variantLabel } from "@/lib/products";
 import { getSiteSummary, getTopProducts, kyivToday, addDays, fmtDay, formatUAH as fmtUAHStat, pctDelta, CLEAN_DATA_FROM } from "@/lib/siteStats";
 import * as cheerio from "cheerio";
 import productsData from "@/data/products.json";
+import { discountedUnitPrice, FULL_PAY_DISCOUNT } from "@/lib/checkout";
 
 // ==================== Щоденний моніторинг постачальників ====================
 // Запит Павла (07-08.10.2026): "нам нужна какая то система для отслеживания
@@ -165,12 +166,28 @@ const PRODUCTS_PATH = "src/data/products.json";
 // (buyPrice) до найдешевшого постачальника в наявності — правило Павла
 // "пріоритет завжди найнижча закупка". Див. блок buyUpdates у GET.
 type BuyPriceUpdate = { id: string; from: number; to: number; supplier: string };
+// ДОДАНО 02.12.2026 (Павел: «при полной оплате у нас ррц была выше той которая
+// у них или равна с учетом скидки» → «настрой»): автопідняття ціни для
+// постачальників «за РРЦ», щоб ціна ПІСЛЯ знижки за повну оплату (-5%,
+// discountedUnitPrice) була >= РРЦ. Тільки вгору, без підтвердження.
+type RrcPriceUpdate = { id: string; from: number; to: number; oldFrom: number | null; oldTo: number | null; rrc: number; supplier: string };
+const ceilTo9 = (x: number) => {
+  const n = Math.ceil(x);
+  return n + ((9 - (n % 10)) + 10) % 10;
+};
+/** Мінімальна ціна на …9, у якої ціна зі знижкою за повну оплату >= rrc. */
+function minPriceForRrc(rrc: number): number {
+  let p = ceilTo9(rrc / (1 - FULL_PAY_DISCOUNT));
+  while (discountedUnitPrice(p) < rrc) p += 10;
+  return p;
+}
 
 async function applyVisibilityChangesToGitHub(
   toHide: string[],
   toUnhide: string[],
   buyUpdates: BuyPriceUpdate[] = [],
-  colorUpdates: { id: string; color: string; soldOut: boolean }[] = []
+  colorUpdates: { id: string; color: string; soldOut: boolean }[] = [],
+  rrcUpdates: RrcPriceUpdate[] = []
 ): Promise<{ ok: boolean; message: string }> {
   const token = process.env.GITHUB_TOKEN;
   if (!token) {
@@ -219,6 +236,15 @@ async function applyVisibilityChangesToGitHub(
     if (p && Number(p.buyPrice) === u.from) p.buyPrice = u.to;
   }
 
+  for (const u of rrcUpdates) {
+    const p = data.find((x) => x.id === u.id);
+    // Той самий захист від гонки: лише якщо ціну ніхто не змінив.
+    if (p && Number(p.price) === u.from) {
+      p.price = u.to;
+      if (u.oldTo !== null) p.oldPrice = u.oldTo;
+    }
+  }
+
   for (const u of colorUpdates) {
     const p = data.find((x) => x.id === u.id);
     const colors = (p?.colors ?? []) as Array<Record<string, unknown> & { name: string; wire?: string }>;
@@ -237,6 +263,7 @@ async function applyVisibilityChangesToGitHub(
       toUnhide.length > 0 ? `повернено ${toUnhide.length}` : null,
       buyUpdates.length > 0 ? `закупка ${buyUpdates.length}` : null,
       colorUpdates.length > 0 ? `кольори ${colorUpdates.length}` : null,
+      rrcUpdates.length > 0 ? `ціна за РРЦ ${rrcUpdates.length}` : null,
     ]
       .filter(Boolean)
       .join(", ") || "без змін";
@@ -1260,10 +1287,53 @@ async function handleGet(req: NextRequest) {
     console.error("[check-suppliers] buyPrice sync failed:", err instanceof Error ? err.message : err);
   }
 
+  // ---- Автопідняття ціни до РРЦ з урахуванням -5% за повну оплату (02.12.2026) ----
+  const rrcUpdates: RrcPriceUpdate[] = [];
+  try {
+    const rrcMax = new Map<string, { rrc: number; supplier: string }>();
+    const nonRrc = new Set<string>();
+    for (const r of scoped) {
+      const supRaw = (r as unknown as { suppliers?: unknown }).suppliers;
+      const sup = (Array.isArray(supRaw) ? supRaw[0] : supRaw) as { price_rule?: string | null } | null | undefined;
+      if (sup?.price_rule !== "rrc") {
+        nonRrc.add(r.product_id);
+        continue;
+      }
+      if (!stockOf(r)) continue;
+      const rrc = freshRetail.get(r.id) ?? (r.retail_price != null ? Number(r.retail_price) : null);
+      if (!rrc || !(rrc > 0)) continue;
+      const cur = rrcMax.get(r.product_id);
+      if (!cur || rrc > cur.rrc) rrcMax.set(r.product_id, { rrc, supplier: supplierNameOf(r) });
+    }
+    for (const p of productsData as Array<Record<string, unknown>>) {
+      const id = String(p.id);
+      const hit = rrcMax.get(id);
+      if (!hit || nonRrc.has(id)) continue;
+      if (Array.isArray(p.sizes) && p.sizes.length > 0) continue; // розмірні ціни — вручну
+      const price = Number(p.price);
+      if (!(price > 0) || discountedUnitPrice(price) >= hit.rrc) continue;
+      if (hit.rrc < price / 3 || hit.rrc > price * 3) continue; // підозрілий парсинг
+      const to = minPriceForRrc(hit.rrc);
+      const oldFrom = p.oldPrice != null ? Number(p.oldPrice) : null;
+      const oldTo = oldFrom !== null && oldFrom > to ? oldFrom : ceilTo9(to * 1.3);
+      rrcUpdates.push({ id, from: price, to, oldFrom, oldTo: oldTo === oldFrom ? null : oldTo, rrc: hit.rrc, supplier: hit.supplier });
+    }
+  } catch (err) {
+    console.error("[check-suppliers] rrc auto-raise failed:", err instanceof Error ? err.message : err);
+  }
+  const rrcRaisedIds = new Set(rrcUpdates.map((u) => u.id));
+
   const visibilityLines: string[] = [...orphanColorLines];
   const buyLines: string[] = [];
-  if (toHide.length > 0 || toUnhide.length > 0 || buyUpdates.length > 0 || colorUpdates.length > 0) {
-    const result = await applyVisibilityChangesToGitHub(toHide, toUnhide, buyUpdates, colorUpdates);
+  if (toHide.length > 0 || toUnhide.length > 0 || buyUpdates.length > 0 || colorUpdates.length > 0 || rrcUpdates.length > 0) {
+    const result = await applyVisibilityChangesToGitHub(toHide, toUnhide, buyUpdates, colorUpdates, rrcUpdates);
+    for (const u of rrcUpdates) {
+      visibilityLines.push(
+        result.ok
+          ? `🏷️ ${productLabel(u.id)}: РРЦ ${u.supplier} ${formatUAH(u.rrc)} — ціну піднято ${formatUAH(u.from)} → ${formatUAH(u.to)} (з -5% за повну оплату ${formatUAH(discountedUnitPrice(u.to))})`
+          : `⚠️ ${productLabel(u.id)}: РРЦ ${formatUAH(u.rrc)}, ціну ${formatUAH(u.from)} → ${formatUAH(u.to)} НЕ піднято: ${result.message}`
+      );
+    }
     for (const u of colorUpdates) {
       visibilityLines.push(
         u.soldOut
@@ -1363,7 +1433,7 @@ async function handleGet(req: NextRequest) {
     }
     for (const [productId, { rrc, supplier }] of rrcByProduct) {
       if (nonRrcProducts.has(productId)) continue; // є інший постачальник — ціну не нав'язуємо
-      if (pendingIds.has(productId) || proposedIds.has(productId)) continue;
+      if (pendingIds.has(productId) || proposedIds.has(productId) || rrcRaisedIds.has(productId)) continue;
       const product = productsById.get(productId);
       // 14.11.2026 (Павел): «на ррц мы только ориентир держим а продавать можем
       // и дороже» — пропонуємо підняти лише якщо наша ціна НИЖЧА за РРЦ.

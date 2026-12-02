@@ -9442,5 +9442,179 @@
     ],
     "categoryName": "Новорічні товари",
     "searchKeywords": "гірлянда хвойна лапа 100 м, гирлянда хвойная лапа, роса 2000 led, щільна гірлянда на ялинку"
+  },
+  {
+    "id": "ny46",
+    "name": "Вулична гірлянда «Різдвяна фея» 50 м, 500 LED, 8 режимів, IP65 — чорний або білий дріт",
+    "slug": "girlyanda-rizdviana-feia-vulychna-50m-500-led",
+    "emoji": "✨",
+    "image": "/products/ny46/zhovtyy-chornyy-1-42c1.jpg",
+    "colors": [
+      {
+        "name": "Жовтий",
+        "hex": "#FFC107",
+        "wire": "Чорний",
+        "wireHex": "#1F1F1F",
+        "image": "/products/ny46/zhovtyy-chornyy-1-42c1.jpg",
+        "images": [
+          "/products/ny46/zhovtyy-chornyy-1-42c1.jpg",
+          "/products/ny46/zhovtyy-chornyy-2-42c1.jpg",
+          "/products/ny46/zhovtyy-chornyy-3-42c1.jpg",
+          "/products/ny46/zhovtyy-chornyy-4-42c1.jpg",
+          "/products/ny46/zhovtyy-chornyy-5-42c1.jpg"
+        ]
+      },
+      {
+        "name": "Білий",
+        "hex": "#F5F5F0",
+        "wire": "Чорний",
+        "wireHex": "#1F1F1F",
+        "image": "/products/ny46/bilyy-chornyy-1-42c1.jpg",
+        "images": [
+          "/products/ny46/bilyy-chornyy-1-42c1.jpg",
+          "/products/ny46/bilyy-chornyy-2-42c1.jpg",
+          "/products/ny46/bilyy-chornyy-3-42c1.jpg",
+          "/products/ny46/bilyy-chornyy-4-42c1.jpg",
+          "/products/ny46/bilyy-chornyy-5-42c1.jpg"
+        ]
+      },
+      {
+        "name": "Синій",
+        "hex": "#2563EB",
+        "wire": "Чорний",
+        "wireHex": "#1F1F1F",
+        "image": "/products/ny46/syniy-chornyy-1-42c1.jpg",
+        "images": [
+          "/products/ny46/syniy-chornyy-1-42c1.jpg",
+          "/products/ny46/syniy-chornyy-2-42c1.jpg",
+          "/products/ny46/syniy-chornyy-3-42c1.jpg",
+          "/products/ny46/syniy-chornyy-4-42c1.jpg",
+          "/products/ny46/syniy-chornyy-5-42c1.jpg",
+          "/products/ny46/syniy-chornyy-6-42c1.jpg",
+          "/products/ny46/syniy-chornyy-7-42c1.jpg"
+        ]
+      },
+      {
+        "name": "Мультиколір",
+        "hex": "#8B5CF6",
+        "wire": "Чорний",
+        "wireHex": "#1F1F1F",
+        "image": "/products/ny46/multykolir-chornyy-1-42c1.jpg",
+        "images": [
+          "/products/ny46/multykolir-chornyy-1-42c1.jpg",
+          "/products/ny46/multykolir-chornyy-2-42c1.jpg",
+          "/products/ny46/multykolir-chornyy-3-42c1.jpg",
+          "/products/ny46/multykolir-chornyy-4-42c1.jpg",
+          "/products/ny46/multykolir-chornyy-5-42c1.jpg",
+          "/products/ny46/multykolir-chornyy-6-42c1.jpg"
+        ]
+      },
+      {
+        "name": "Жовтий",
+        "hex": "#FFC107",
+        "wire": "Білий",
+        "wireHex": "#F5F5F0",
+        "image": "/products/ny46/zhovtyy-bilyy-1-42c1.jpg",
+        "images": [
+          "/products/ny46/zhovtyy-bilyy-1-42c1.jpg",
+          "/products/ny46/zhovtyy-bilyy-2-42c1.jpg",
+          "/products/ny46/zhovtyy-bilyy-3-42c1.jpg",
+          "/products/ny46/zhovtyy-bilyy-4-42c1.jpg",
+          "/products/ny46/zhovtyy-bilyy-5-42c1.jpg",
+          "/products/ny46/zhovtyy-bilyy-6-42c1.jpg",
+          "/products/ny46/zhovtyy-bilyy-7-42c1.jpg"
+        ]
+      },
+      {
+        "name": "Білий",
+        "hex": "#F5F5F0",
+        "wire": "Білий",
+        "wireHex": "#F5F5F0",
+        "image": "/products/ny46/bilyy-bilyy-1-42c1.jpg",
+        "images": [
+          "/products/ny46/bilyy-bilyy-1-42c1.jpg",
+          "/products/ny46/bilyy-bilyy-2-42c1.jpg",
+          "/products/ny46/bilyy-bilyy-3-42c1.jpg",
+          "/products/ny46/bilyy-bilyy-4-42c1.jpg",
+          "/products/ny46/bilyy-bilyy-5-42c1.jpg",
+          "/products/ny46/bilyy-bilyy-6-42c1.jpg",
+          "/products/ny46/bilyy-bilyy-7-42c1.jpg"
+        ]
+      },
+      {
+        "name": "Синій",
+        "hex": "#2563EB",
+        "wire": "Білий",
+        "wireHex": "#F5F5F0",
+        "image": "/products/ny46/syniy-bilyy-1-42c1.jpg",
+        "images": [
+          "/products/ny46/syniy-bilyy-1-42c1.jpg",
+          "/products/ny46/syniy-bilyy-2-42c1.jpg",
+          "/products/ny46/syniy-bilyy-3-42c1.jpg",
+          "/products/ny46/syniy-bilyy-4-42c1.jpg",
+          "/products/ny46/syniy-bilyy-5-42c1.jpg",
+          "/products/ny46/syniy-bilyy-6-42c1.jpg",
+          "/products/ny46/syniy-bilyy-7-42c1.jpg"
+        ]
+      },
+      {
+        "name": "Мультиколір",
+        "hex": "#8B5CF6",
+        "wire": "Білий",
+        "wireHex": "#F5F5F0",
+        "image": "/products/ny46/multykolir-bilyy-1-42c1.jpg",
+        "images": [
+          "/products/ny46/multykolir-bilyy-1-42c1.jpg",
+          "/products/ny46/multykolir-bilyy-2-42c1.jpg",
+          "/products/ny46/multykolir-bilyy-3-42c1.jpg",
+          "/products/ny46/multykolir-bilyy-4-42c1.jpg",
+          "/products/ny46/multykolir-bilyy-5-42c1.jpg"
+        ]
+      }
+    ],
+    "price": 1759,
+    "specs": {
+      "Режими": "8",
+      "Довжина": "50 м",
+      "Живлення": "мережа 220 В",
+      "Колір дроту": "чорний або білий (на вибір)",
+      "Кількість LED": "500 шт",
+      "Колір світіння": "на вибір",
+      "Ступінь захисту": "IP65",
+      "Довжина шнура живлення": "≈1,1 м"
+    },
+    "badges": [
+      "🎄 Новинка"
+    ],
+    "rating": 0,
+    "season": "Осінь-Зима",
+    "buyPrice": 1230,
+    "category": "newyear",
+    "features": [
+      "50 м і 500 LED — на дерево, паркан чи альтанку",
+      "Захист IP65 — для вулиці",
+      "8 режимів світіння",
+      "Дріт чорний або білий",
+      "Від мережі 220 В"
+    ],
+    "oldPrice": 2289,
+    "shortDesc": "Вулична нитка на 50 м: 500 LED, 8 режимів і захист IP65. Для дерева у дворі, паркану, перил чи альтанки — не боїться дощу й снігу.",
+    "usageTips": [
+      "Дерево обвивайте від стовбура до кінців гілок і назад — так світиться вся крона",
+      "Підключайте через вуличний подовжувач із кришкою"
+    ],
+    "bundleWith": [
+      "ny35",
+      "ny40"
+    ],
+    "orderCount": 0,
+    "description": "«Різдвяна фея» на 50 метрів — золота середина для двору: вистачає, щоб обвити велике дерево чи кілька кущів, протягнути вздовж паркану, перил або прикрасити альтанку. 500 світлодіодів дають рівне світло по всій довжині.\n\nЗахист IP65 — гірлянда не боїться дощу, снігу й пилу. 8 режимів світіння, живлення від мережі 220 В.\n\nДріт на вибір: чорний для дерев і темних парканів (вдень його майже не видно), білий для світлих фасадів. Колір світіння — жовтий, білий, синій або мультиколір.",
+    "reviewCount": 0,
+    "safetyNotes": [
+      "Місце підключення до розетки має бути захищене від води",
+      "Не вмикайте гірлянду, змотану в котушку: розмотайте її повністю"
+    ],
+    "categoryName": "Новорічні товари",
+    "searchKeywords": "гірлянда різдвяна фея 50 м, вулична нитка 50 м, гирлянда нить уличная 50 метров, 500 led, ip65, CF500L50MBY"
   }
 ]

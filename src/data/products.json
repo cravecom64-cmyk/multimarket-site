@@ -9616,5 +9616,113 @@
     ],
     "categoryName": "Новорічні товари",
     "searchKeywords": "гірлянда різдвяна фея 50 м, вулична нитка 50 м, гирлянда нить уличная 50 метров, 500 led, ip65, CF500L50MBY"
+  },
+  {
+    "id": "ny47",
+    "name": "Гірлянда «Кінський хвіст» Мішура 1200 LED, 20 ниток по 2 м, 8 режимів",
+    "slug": "girlyanda-kinskyi-khvist-mishura-1200-led-2m",
+    "emoji": "✨",
+    "image": "/products/ny47/zhovtyy-1-31de.jpg",
+    "colors": [
+      {
+        "name": "Жовтий",
+        "hex": "#FFC107",
+        "image": "/products/ny47/zhovtyy-1-31de.jpg",
+        "images": [
+          "/products/ny47/zhovtyy-1-31de.jpg",
+          "/products/ny47/zhovtyy-2-31de.jpg",
+          "/products/ny47/zhovtyy-3-31de.jpg",
+          "/products/ny47/zhovtyy-4-31de.jpg",
+          "/products/ny47/zhovtyy-5-31de.jpg",
+          "/products/ny47/zhovtyy-6-31de.jpg",
+          "/products/ny47/zhovtyy-7-31de.jpg"
+        ]
+      },
+      {
+        "name": "Білий",
+        "hex": "#F5F5F0",
+        "image": "/products/ny47/bilyy-1-31de.jpg",
+        "images": [
+          "/products/ny47/bilyy-1-31de.jpg",
+          "/products/ny47/bilyy-2-31de.jpg",
+          "/products/ny47/bilyy-3-31de.jpg",
+          "/products/ny47/bilyy-4-31de.jpg",
+          "/products/ny47/bilyy-5-31de.jpg",
+          "/products/ny47/bilyy-6-31de.jpg",
+          "/products/ny47/bilyy-7-31de.jpg"
+        ]
+      },
+      {
+        "name": "Синій",
+        "hex": "#2563EB",
+        "image": "/products/ny47/syniy-1-31de.jpg",
+        "images": [
+          "/products/ny47/syniy-1-31de.jpg",
+          "/products/ny47/syniy-2-31de.jpg",
+          "/products/ny47/syniy-3-31de.jpg",
+          "/products/ny47/syniy-4-31de.jpg",
+          "/products/ny47/syniy-5-31de.jpg",
+          "/products/ny47/syniy-6-31de.jpg",
+          "/products/ny47/syniy-7-31de.jpg"
+        ]
+      },
+      {
+        "name": "Мультиколір",
+        "hex": "#8B5CF6",
+        "image": "/products/ny47/multykolir-1-31de.jpg",
+        "images": [
+          "/products/ny47/multykolir-1-31de.jpg",
+          "/products/ny47/multykolir-2-31de.jpg",
+          "/products/ny47/multykolir-3-31de.jpg",
+          "/products/ny47/multykolir-4-31de.jpg",
+          "/products/ny47/multykolir-5-31de.jpg",
+          "/products/ny47/multykolir-6-31de.jpg",
+          "/products/ny47/multykolir-7-31de.jpg"
+        ]
+      }
+    ],
+    "price": 1879,
+    "specs": {
+      "Нитки": "20 × 2 м",
+      "Режими": "8",
+      "Живлення": "мережа 220 В",
+      "Колір дроту": "зелений",
+      "Кількість LED": "1200 шт",
+      "Колір світіння": "на вибір",
+      "Ступінь захисту": "IP44",
+      "Довжина шнура живлення": "≈2,9 м"
+    },
+    "badges": [
+      "🎄 Новинка"
+    ],
+    "rating": 0,
+    "season": "Осінь-Зима",
+    "buyPrice": 1314,
+    "category": "newyear",
+    "features": [
+      "Ялинка в гірляндах за хвилину — без обмотування",
+      "1200 LED, 20 ниток по 2 м",
+      "Зелений дріт ховається в хвої",
+      "8 режимів світіння",
+      "Шнур ≈2,9 м, від мережі 220 В"
+    ],
+    "oldPrice": 2449,
+    "shortDesc": "Велика гірлянда-«кінський хвіст»: 20 ниток по 2 м і 1200 LED, що сходяться в одну точку. Ялинка в гірляндах за хвилину — без обмотування.",
+    "usageTips": [
+      "Закріпіть центр гірлянди на верхівці, а нитки розкладіть по колу на однаковій відстані",
+      "Підходить для ялинок до 2,2–2,5 м"
+    ],
+    "bundleWith": [
+      "ny24",
+      "ny44"
+    ],
+    "orderCount": 0,
+    "description": "«Кінський хвіст» — найшвидший спосіб прикрасити ялинку: 20 ниток збираються в одній точці, яку закріплюють на верхівці, а нитки рівномірно розкладають по гілках донизу. Без обмотування й заплутаних дротів — ялинка готова за кілька хвилин.\n\n1200 світлодіодів і нитки по 2 м підходять для ялинки висотою до 2,2–2,5 м. Зелений дріт ховається серед хвої. 8 режимів світіння, живлення від мережі 220 В, довгий шнур ≈2,9 м — зручно дотягнутися до розетки. Захист IP44.\n\nОберіть колір світіння: теплий жовтий, білий, синій або мультиколір.",
+    "reviewCount": 0,
+    "safetyNotes": [
+      "Не вмикайте гірлянду, поки нитки зібрані в пучок"
+    ],
+    "categoryName": "Новорічні товари",
+    "searchKeywords": "гірлянда кінський хвіст, мішура 1200 led, гирлянда конский хвост, гірлянда на ялинку, D1200L2MGY"
   }
 ]

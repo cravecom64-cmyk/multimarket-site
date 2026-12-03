@@ -6570,7 +6570,8 @@
           "/products/ny21/bilyy-bilyy-1-308e.jpg",
           "/products/ny21/bilyy-bilyy-2-308e.jpg",
           "/products/ny21/bilyy-bilyy-3-308e.jpg"
-        ]
+        ],
+        "soldOut": true
       },
       {
         "name": "Жовтий",

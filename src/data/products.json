@@ -6533,7 +6533,8 @@
           "/products/ny21/bilyy-zelenyy-1-308e.jpg",
           "/products/ny21/bilyy-zelenyy-2-308e.jpg",
           "/products/ny21/bilyy-zelenyy-3-308e.jpg"
-        ]
+        ],
+        "soldOut": true
       },
       {
         "name": "Жовтий",

@@ -93,7 +93,7 @@ function NewYearBanner({ countdown }: { countdown: string | null }) {
         <div className="min-w-0">
           <div className="hero-eyebrow">Новорічний розпродаж</div>
           <h1 className="hero-title mt-2">Свято, яке світиться</h1>
-          <p className="hero-sub mt-2.5">Гірлянди та декор зі знижками до 31 грудня</p>
+          <p className="hero-sub mt-2.5">Гірлянди та декор зі знижками до 31&nbsp;грудня</p>
           <p className="hero-timer mt-3.5" aria-live="polite">
             До кінця акції: <span className="font-bold text-[#F5C46B]">{countdown ?? " "}</span>
           </p>

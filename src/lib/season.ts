@@ -25,8 +25,13 @@ function subscribe(cb: () => void) {
 const nowMinute = () => Math.floor(Date.now() / 60_000) * 60_000;
 const buildMinute = () => Math.floor(BUILD_TS / 60_000) * 60_000;
 
+/** Поточний час з точністю до хвилини; під час гідрації — час білду. */
+export function useNowMinute(): number {
+  return useSyncExternalStore(subscribe, nowMinute, buildMinute);
+}
+
 export function useHomeSeason() {
-  const now = useSyncExternalStore(subscribe, nowMinute, buildMinute);
+  const now = useNowMinute();
   const at = now ? new Date(now) : new Date(0);
   return {
     newYearActive: now === 0 || now < new Date(NEW_YEAR_DECOR_OFF_ISO).getTime(),

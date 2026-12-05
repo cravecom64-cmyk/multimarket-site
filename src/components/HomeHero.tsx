@@ -17,15 +17,15 @@ import { NY_GARLAND_FROM, NY_MAX_DISCOUNT, BK_E27_LAMP_FROM, BK_POWERBANK_MAX } 
 const NBSP = "\u00A0";
 const NY_TITLE =
   NY_GARLAND_FROM && NY_MAX_DISCOUNT
-    ? `Гірлянди від ${NY_GARLAND_FROM}${NBSP}₴ і знижки до ${NY_MAX_DISCOUNT}%`
+    ? `Гірлянди від${NBSP}${NY_GARLAND_FROM}${NBSP}₴ і${NBSP}знижки до${NBSP}${NY_MAX_DISCOUNT}%`
     : NY_GARLAND_FROM
       ? `Гірлянди від ${NY_GARLAND_FROM}${NBSP}₴`
       : "Гірлянди та новорічний декор";
-const BK_TITLE = `2 товари для блекауту${NBSP}– мінус${NBSP}10%`;
-const BK_SUB = [
-  BK_E27_LAMP_FROM ? `Аварійні лампи в патрон E27 від ${BK_E27_LAMP_FROM}${NBSP}₴` : "Аварійні лампи в патрон E27",
-  BK_POWERBANK_MAX ? `павербанки до ${BK_POWERBANK_MAX}${NBSP}мА·год` : "павербанки",
-].join(" і ");
+// 05.12.2026: обіцянку «2 товари – мінус 10%» прибрано (знижки немає, рішення Павла).
+const BK_TITLE = BK_E27_LAMP_FROM
+  ? `Аварійні лампи в${NBSP}патрон E27 від${NBSP}${BK_E27_LAMP_FROM}${NBSP}₴`
+  : `Аварійні лампи в${NBSP}патрон E27`;
+const BK_SUB = BK_POWERBANK_MAX ? `Павербанки до ${BK_POWERBANK_MAX}${NBSP}мА·год` : "Павербанки";
 
 // Детерміновані «випадкові» значення — однакові на сервері й у браузері,
 // щоб не було розбіжностей при гідрації.
@@ -106,9 +106,9 @@ function NewYearBanner({ countdown }: { countdown: string | null }) {
       <GarlandLights />
       <div className="relative z-10 grid grid-cols-[1fr_auto] items-center gap-2 px-5 pt-10 pb-6 md:px-7 md:pt-12 md:pb-8">
         <div className="min-w-0">
-          <div className="hero-eyebrow">Новорічний розпродаж <span className="whitespace-nowrap">до 31 грудня</span></div>
+          <div className="hero-eyebrow"><span className="whitespace-nowrap">Новорічний розпродаж</span> <span className="whitespace-nowrap">до 31 грудня</span></div>
           <h1 className="hero-title hero-title-offer mt-2">{NY_TITLE}</h1>
-          <p className="hero-sub mt-2.5">Роса-нитка, штори, вуличні гірлянди та декор · Нова Пошта 1–3{NBSP}дні</p>
+          <p className="hero-sub mt-2.5">Роса-нитка, штори, вуличні гірлянди та декор · <span className="whitespace-nowrap">Нова Пошта 1–3 дні</span></p>
           <p className="hero-timer mt-3.5" aria-live="polite">
             До кінця акції: <span className="font-bold text-[#F5C46B]">{countdown ?? " "}</span>
           </p>
@@ -124,7 +124,7 @@ function NewYearBanner({ countdown }: { countdown: string | null }) {
             width={604}
             height={776}
             priority
-            sizes="(min-width: 768px) 220px, 38vw"
+            sizes="(min-width: 768px) 270px, 42vw"
             className="relative w-full h-auto"
           />
         </div>
@@ -148,7 +148,7 @@ function BlackoutBanner({ wide }: { wide: boolean }) {
           ) : (
             <h2 className="hero-title hero-title-sm mt-2">{BK_TITLE}</h2>
           )}
-          <p className="hero-sub mt-2.5">{BK_SUB}</p>
+          <p className="hero-sub mt-2.5">{BK_SUB} · <span className="whitespace-nowrap">Нова Пошта 1–3 дні</span></p>
           <Link href="/category/blackout" className="hero-btn hero-btn-ghost mt-5">
             До розділу «Блекаут»
           </Link>

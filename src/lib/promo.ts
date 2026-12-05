@@ -45,7 +45,8 @@ export const HERO_SCENARIOS: HeroScenario[] = [
   {
     id: "newyear",
     startIso: "2026-12-01T00:00:00+02:00",
-    endIso: "2027-01-08T23:59:59+02:00",
+    // 05.12.2026 (Павел): чорна смуга вимикається 01.01.2027 00:00 разом із новорічним банером.
+    endIso: "2026-12-31T23:59:59+02:00",
     countdownTargetIso: "2026-12-31T23:59:59+02:00",
     chipEmoji: "🎄",
     headlinePrefix: "Новорічний розпродаж",

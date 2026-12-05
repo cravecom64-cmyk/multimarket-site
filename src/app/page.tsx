@@ -11,6 +11,7 @@ import {
 } from "@/lib/products";
 import { usePopularityMap, rankProducts } from "@/lib/popularityClient";
 import { HomeHero } from "@/components/HomeHero";
+import { IconTruck, IconCard, IconReturn, IconShieldCheck } from "@/components/LineIcons";
 
 const saleProducts = getHomepageSaleProducts();
 
@@ -19,27 +20,12 @@ const saleProducts = getHomepageSaleProducts();
 // товари, яких у каталозі взагалі нема.
 
 const trustItems = [
-  {
-    emoji: "📦",
-    title: "Відправка 1-3 дні",
-    desc: "Новою Поштою по всій Україні",
-  },
-  {
-    emoji: "💳",
-    title: "−5% за оплату онлайн",
-    desc: "Або оплата при отриманні від 300₴",
-  },
-  {
-    emoji: "↩️",
-    title: "Повернення 14 днів",
-    desc: "Без зайвих питань",
-  },
-  {
-    emoji: "✅",
-    title: "Перевіряємо кожен",
-    desc: "Контроль якості до відправки",
-  },
-];
+  { Icon: IconTruck, title: "Відправка 1-3 дні", desc: "Новою Поштою по всій Україні" },
+  { Icon: IconCard, title: "−5% за оплату онлайн", desc: "Або оплата при отриманні від 300₴" },
+  { Icon: IconReturn, title: "Повернення 14 днів", desc: "Без зайвих питань" },
+  // 05.12.2026: замість «Перевіряємо кожен» — ми дропшип, товар відправляє постачальник.
+  { Icon: IconShieldCheck, title: "Перевірені постачальники", desc: "Відправка зі складів в Україні" },
+]
 
 export default function HomePage() {
 
@@ -192,7 +178,7 @@ export default function HomePage() {
             key={i}
             className="bg-gray-50 rounded-lg p-3 text-center border border-gray-100"
           >
-            <div className="text-lg">{item.emoji}</div>
+            <item.Icon className="w-5 h-5 mx-auto text-[#B7832F]" />
             <div className="text-[10px] font-bold mt-1">{item.title}</div>
             <div className="text-[9px] text-gray-400">{item.desc}</div>
           </div>

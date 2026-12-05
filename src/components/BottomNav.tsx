@@ -3,13 +3,15 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useCart } from "./CartProvider";
+import { IconHome, IconGrid, IconSearch, IconHeart, IconCart } from "./LineIcons";
 
+// 05.12.2026: лінійні іконки замість емодзі.
 const navItems = [
-  { href: "/", icon: "🏠", label: "Головна" },
-  { href: "/category/home", icon: "📂", label: "Каталог" },
-  { href: "/search", icon: "🔍", label: "Пошук" },
-  { href: "/", icon: "❤️", label: "Обране" },
-  { href: "#cart", icon: "🛒", label: "Кошик" },
+  { href: "/", icon: <IconHome className="w-[22px] h-[22px]" />, label: "Головна" },
+  { href: "/category/home", icon: <IconGrid className="w-[22px] h-[22px]" />, label: "Каталог" },
+  { href: "/search", icon: <IconSearch className="w-[22px] h-[22px]" />, label: "Пошук" },
+  { href: "/", icon: <IconHeart className="w-[22px] h-[22px]" />, label: "Обране" },
+  { href: "#cart", icon: <IconCart className="w-[22px] h-[22px]" />, label: "Кошик" },
 ];
 
 export function BottomNav() {
@@ -21,7 +23,7 @@ export function BottomNav() {
       {navItems.map((item) => {
         const isActive =
           item.href === "/"
-            ? pathname === "/"
+            ? pathname === "/" && item.label === "Головна"
             : pathname.startsWith(item.href);
 
         if (item.href === "#cart") {
@@ -32,7 +34,7 @@ export function BottomNav() {
               data-cart-target
               className="flex flex-col items-center relative"
             >
-              <span className="text-base">{item.icon}</span>
+              <span className="text-gray-500">{item.icon}</span>
               {totalItems > 0 && (
                 <span className="absolute -top-1 right-0 bg-red-500 text-white text-[8px] rounded-full w-3.5 h-3.5 flex items-center justify-center font-bold">
                   {totalItems}
@@ -51,7 +53,7 @@ export function BottomNav() {
             href={item.href}
             className="flex flex-col items-center"
           >
-            <span className="text-base">{item.icon}</span>
+            <span className={isActive ? "text-emerald-500" : "text-gray-500"}>{item.icon}</span>
             <span
               className={`text-[8px] mt-0.5 ${
                 isActive

@@ -4,6 +4,7 @@ import Link from "next/link";
 import Image from "next/image";
 import { useState, useEffect, useRef } from "react";
 import { getActiveHeroScenario, formatCountdown } from "@/lib/promo";
+import { useNowMinute } from "@/lib/season";
 import { searchProducts, trackSearchQuery } from "@/lib/search";
 
 export function Header() {
@@ -60,7 +61,11 @@ export function Header() {
   const trimmedSearch = searchQuery.trim();
   const searchMatches = trimmedSearch ? searchProducts(trimmedSearch) : [];
   const searchResults = searchMatches.slice(0, 5);
-  const heroScenario = getActiveHeroScenario();
+  // 05.12.2026: дата — з useNowMinute (час білду під час гідрації, далі — реальний),
+  // щоб смуга вимикалась 01.01 і на сторінках, зібраних до цієї дати.
+  const nowMinute = useNowMinute();
+  const nowDate = nowMinute ? new Date(nowMinute) : new Date(0);
+  const heroScenario = nowMinute ? getActiveHeroScenario(nowDate) : null;
   const promoActive = heroScenario !== null;
   // Бігучий рядок — замість однієї статичної фрази ротація 2 коротких
   // повідомлень через плавний fade (не "біжучий" зліва-направо текст, той
@@ -69,7 +74,7 @@ export function Header() {
   // сам, нічого тут міняти не треба.
   const tickerMessages = heroScenario
     ? (() => {
-        const countdown = formatCountdown(heroScenario.countdownTargetIso);
+        const countdown = formatCountdown(heroScenario.countdownTargetIso, nowDate);
         return countdown
           ? [...heroScenario.tickerMessages, `Залишилось: ${countdown}`]
           : heroScenario.tickerMessages;

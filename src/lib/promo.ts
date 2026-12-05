@@ -48,9 +48,10 @@ export const HERO_SCENARIOS: HeroScenario[] = [
     endIso: "2027-01-08T23:59:59+02:00",
     countdownTargetIso: "2026-12-31T23:59:59+02:00",
     chipEmoji: "🎄",
-    headlinePrefix: "Новорічні знижки до ",
-    headlineAccent: "-50%",
-    tickerMessages: ["🎄 Новий рік – знижки до -50%"],
+    headlinePrefix: "Новорічний розпродаж",
+    headlineAccent: "",
+    // 05.12.2026 (ТЗ Павла): без відсотків і емодзі в чорній смузі.
+    tickerMessages: ["Новорічний розпродаж – до 31 грудня"],
   },
 ];
 

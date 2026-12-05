@@ -71,7 +71,7 @@ export function Header() {
     ? (() => {
         const countdown = formatCountdown(heroScenario.countdownTargetIso);
         return countdown
-          ? [...heroScenario.tickerMessages, `⏳ Залишилось: ${countdown}`]
+          ? [...heroScenario.tickerMessages, `Залишилось: ${countdown}`]
           : heroScenario.tickerMessages;
       })()
     : [];

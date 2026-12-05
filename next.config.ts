@@ -36,6 +36,9 @@ function loadRedirects(): { source: string; destination: string; permanent: bool
 }
 
 const nextConfig: NextConfig = {
+    // 05.12.2026: час білду — «знімок сервера» для сезонного оформлення головної
+    // (src/lib/season.ts), однаковий у серверному й браузерному бандлі.
+    env: { NEXT_PUBLIC_BUILD_TS: String(Date.now()) },
     images: {
       // 20.11.2026: ліміт Vercel Image Optimization (безкоштовний план) вичерпано —
       // /_next/image віддає 402, нові фото не показуються. Роздаємо фото напряму:

@@ -29,6 +29,7 @@ export function BottomNav() {
             <button
               key={item.label}
               onClick={() => setIsCartOpen(true)}
+              data-cart-target
               className="flex flex-col items-center relative"
             >
               <span className="text-base">{item.icon}</span>

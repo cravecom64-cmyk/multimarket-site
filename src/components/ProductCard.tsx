@@ -23,6 +23,37 @@ interface ProductCardProps {
   categoryName?: string;
 }
 
+// Летить зменшена копія фото товару до іконки кошика в нижньому меню.
+// false — анімацію не показано (немає фото/цілі або prefers-reduced-motion).
+function flyToCart(img: HTMLImageElement | null | undefined): boolean {
+  if (!img || typeof window === "undefined") return false;
+  if (window.matchMedia?.("(prefers-reduced-motion: reduce)").matches) return false;
+  const target = document.querySelector("[data-cart-target]");
+  if (!target) return false;
+  const from = img.getBoundingClientRect();
+  const to = target.getBoundingClientRect();
+  const clone = img.cloneNode(true) as HTMLImageElement;
+  clone.removeAttribute("srcset");
+  Object.assign(clone.style, {
+    position: "fixed", left: `${from.left}px`, top: `${from.top}px`, width: `${from.width}px`,
+    height: `${from.height}px`, objectFit: "cover", borderRadius: "12px", zIndex: "80",
+    pointerEvents: "none", boxShadow: "0 10px 30px rgba(0,0,0,.25)",
+  });
+  document.body.appendChild(clone);
+  const dx = to.left + to.width / 2 - (from.left + from.width / 2);
+  const dy = to.top + to.height / 2 - (from.top + from.height / 2);
+  const anim = clone.animate(
+    [
+      { transform: "translate(0,0) scale(1)", opacity: 1 },
+      { transform: `translate(${dx * 0.5}px, ${dy * 0.5 - 60}px) scale(0.5)`, opacity: 0.95, offset: 0.55 },
+      { transform: `translate(${dx}px, ${dy}px) scale(0.08)`, opacity: 0.3 },
+    ],
+    { duration: 520, easing: "cubic-bezier(.5,0,.75,.6)" }
+  );
+  anim.onfinish = () => clone.remove();
+  return true;
+}
+
 export function ProductCard({
   id,
   slug,
@@ -42,6 +73,7 @@ export function ProductCard({
   categoryName,
 }: ProductCardProps) {
   const { addItem, setIsCartOpen } = useCart();
+
 
   const discount = oldPrice
     ? Math.round(((oldPrice - price) / oldPrice) * 100)
@@ -106,10 +138,13 @@ export function ProductCard({
           </span>
         </div>
         <button
-          onClick={() => {
+          onClick={(e) => {
             if (!inStock) return;
             addItem({ id, name, price, emoji, image, slug, category, categoryName });
-            setIsCartOpen(true);
+            // 05.12.2026: коротка анімація «товар летить у кошик», потім кошик.
+            const imgEl = (e.currentTarget.closest(".product-card") as HTMLElement | null)?.querySelector("img");
+            if (flyToCart(imgEl)) window.setTimeout(() => setIsCartOpen(true), 520);
+            else setIsCartOpen(true);
           }}
           disabled={!inStock}
           className={`mt-1.5 w-full text-white text-[10px] font-semibold py-1.5 rounded-md transition-colors ${

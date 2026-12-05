@@ -79,7 +79,7 @@ export function ProductPageClient() {
     // 05.12.2026 (ТЗ Павла): назва й приглушене фото товару над плашкою;
     // заміна — ручна (products.json → replacements) або автопідбір того ж
     // типу товару; нічого схожого — лише посилання на розділ.
-    const { title: altTitle, items: hiddenAlternatives } = getHiddenReplacements(product, 4);
+    const { title: altTitle, note: altNote, items: hiddenAlternatives } = getHiddenReplacements(product, 4);
     return (
       <div className="px-4 pt-6 pb-20">
         <div className="flex items-center gap-3">
@@ -105,6 +105,7 @@ export function ProductPageClient() {
         {hiddenAlternatives.length > 0 && (
           <div className="mt-6">
             <div className="text-[14px] font-extrabold leading-snug">{altTitle}</div>
+            {altNote && <div className="text-[12px] text-gray-500 mt-0.5">{altNote}</div>}
             <div className="grid grid-cols-2 gap-2 mt-2.5">
               {hiddenAlternatives.map((p) => (
                 <ProductCard

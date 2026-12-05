@@ -87,6 +87,7 @@ export interface Product {
   // посилання на розділ; поля немає — автопідбір (getHiddenReplacements).
   replacements?: string[];
   replacementsTitle?: string;
+  replacementsNote?: string; // дрібний текст під заголовком блоку заміни
   // Кольорові варіанти товару — якщо задано, на сторінці товару показуються
   // свотчі вибору кольору, що перемикають фото. hex — колір кружечка-свотча,
   // image — головне (hero) фото товару саме в цьому кольорі. images —
@@ -365,7 +366,7 @@ const typeOf = (name: string) => {
 };
 const available = (p: Product) => !p.isHidden && p.inStock !== false;
 
-export function getHiddenReplacements(product: Product, limit = 4): { title: string; items: Product[] } {
+export function getHiddenReplacements(product: Product, limit = 4): { title: string; note?: string; items: Product[] } {
   const defaultTitle = "Схожі товари в наявності";
   // 1) ручна заміна
   if (Array.isArray(product.replacements)) {
@@ -374,7 +375,7 @@ export function getHiddenReplacements(product: Product, limit = 4): { title: str
       .filter((p): p is Product => !!p && p.id !== product.id && available(p))
       .slice(0, limit);
     if (manual.length > 0 || product.replacements.length === 0) {
-      return { title: product.replacementsTitle || defaultTitle, items: manual };
+      return { title: product.replacementsTitle || defaultTitle, note: product.replacementsNote, items: manual };
     }
     // усі ручні заміни теж зникли — падаємо в автопідбір
   }

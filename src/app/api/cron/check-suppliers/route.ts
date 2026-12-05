@@ -170,6 +170,16 @@ type BuyPriceUpdate = { id: string; from: number; to: number; supplier: string }
 // у них или равна с учетом скидки» → «настрой»): автопідняття ціни для
 // постачальників «за РРЦ», щоб ціна ПІСЛЯ знижки за повну оплату (-5%,
 // discountedUnitPrice) була >= РРЦ. Тільки вгору, без підтвердження.
+// 05.12.2026 (Павел): у пропозиції підняти ціну одразу видно маржу після
+// підняття і позначку, якщо вона нижча за мінімум 35% (claude/pricing-rules.md).
+// Ціну автоматично не піднімаємо — лишається кнопка.
+const MIN_MARGIN = 0.35;
+function proposalMarginNote(price: number, buy: number): string {
+  if (!(price > 0) || !(buy > 0)) return "";
+  const m = (price - buy) / price;
+  const pct = Math.round(m * 100);
+  return m < MIN_MARGIN ? `Маржа після підняття ${pct}% ⚠️ нижче 35% (для 35% потрібно ${formatUAH(ceilTo9(buy / 0.65))}).` : `Маржа після підняття ${pct}%.`;
+}
 type RrcPriceUpdate = { id: string; from: number; to: number; oldFrom: number | null; oldTo: number | null; rrc: number; supplier: string };
 const ceilTo9 = (x: number) => {
   const n = Math.ceil(x);
@@ -1459,7 +1469,7 @@ async function handleGet(req: NextRequest) {
       const { data: inserted, error: insertError } = await supabase
         .from("price_proposals")
         .insert(newProposals)
-        .select("id, product_name, supplier_name, old_site_price, new_site_price, pct_change");
+        .select("id, product_name, supplier_name, old_site_price, new_site_price, new_buy_price, pct_change");
 
       if (insertError) {
         console.error("[check-suppliers] price_proposals insert failed:", insertError.message);
@@ -1474,7 +1484,7 @@ async function handleGet(req: NextRequest) {
           proposalLines.push(
             String(p.supplier_name).endsWith("(РРЦ)")
               ? `🏷️ *${p.product_name}*: РРЦ ${String(p.supplier_name).replace(" (РРЦ)", "")} ${formatUAH(Number(p.new_site_price))}, у нас ${formatUAH(Number(p.old_site_price))} — привести до РРЦ? [Підтвердити](${approveUrl}) · [Пропустити](${rejectUrl})`
-              : `💡 *${p.product_name}* у ${p.supplier_name} подорожчав на ${p.pct_change}% — підняти нашу ціну ${formatUAH(Number(p.old_site_price))} → ${formatUAH(Number(p.new_site_price))}? [Підтвердити](${approveUrl}) · [Пропустити](${rejectUrl})`
+              : `💡 *${p.product_name}* у ${p.supplier_name} подорожчав на ${p.pct_change}% — підняти нашу ціну ${formatUAH(Number(p.old_site_price))} → ${formatUAH(Number(p.new_site_price))}? ${proposalMarginNote(Number(p.new_site_price), Number(p.new_buy_price))} [Підтвердити](${approveUrl}) · [Пропустити](${rejectUrl})`
           );
         }
       }

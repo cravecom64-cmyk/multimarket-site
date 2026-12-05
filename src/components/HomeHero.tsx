@@ -108,7 +108,10 @@ function NewYearBanner({ countdown }: { countdown: string | null }) {
         <div className="min-w-0">
           <div className="hero-eyebrow"><span className="whitespace-nowrap">Новорічний розпродаж</span> <span className="whitespace-nowrap">до 31 грудня</span></div>
           <h1 className="hero-title hero-title-offer mt-2">{NY_TITLE}</h1>
-          <p className="hero-sub mt-2.5">Роса-нитка, штори, вуличні гірлянди та декор · <span className="whitespace-nowrap">Нова Пошта 1–3 дні</span></p>
+          <p className="hero-sub mt-2.5">Роса-нитка, штори, вуличні гірлянди та декор
+            <br />
+            <span className="whitespace-nowrap">Нова Пошта 1–3 дні</span>
+          </p>
           <p className="hero-timer mt-3.5" aria-live="polite">
             До кінця акції: <span className="font-bold text-[#F5C46B]">{countdown ?? " "}</span>
           </p>
@@ -148,7 +151,11 @@ function BlackoutBanner({ wide }: { wide: boolean }) {
           ) : (
             <h2 className="hero-title hero-title-sm mt-2">{BK_TITLE}</h2>
           )}
-          <p className="hero-sub mt-2.5">{BK_SUB} · <span className="whitespace-nowrap">Нова Пошта 1–3 дні</span></p>
+          <p className="hero-sub mt-2.5">
+            {BK_SUB}
+            <br />
+            <span className="whitespace-nowrap">Нова Пошта 1–3 дні</span>
+          </p>
           <Link href="/category/blackout" className="hero-btn hero-btn-ghost mt-5">
             До розділу «Блекаут»
           </Link>

@@ -3,7 +3,7 @@
 import Link from "next/link";
 import Image from "next/image";
 import { useState, useEffect, useRef } from "react";
-import { getActiveHeroScenario, formatCountdown } from "@/lib/promo";
+import { getActiveHeroScenario } from "@/lib/promo";
 import { useNowMinute } from "@/lib/season";
 import { searchProducts, trackSearchQuery } from "@/lib/search";
 
@@ -72,14 +72,9 @@ export function Header() {
   // погано читається на ходу). Рішення Павла 10.11.2026. Додаючи новий
   // сезон у HERO_SCENARIOS (src/lib/promo.ts) — tickerMessages підхопиться
   // сам, нічого тут міняти не треба.
-  const tickerMessages = heroScenario
-    ? (() => {
-        const countdown = formatCountdown(heroScenario.countdownTargetIso, nowDate);
-        return countdown
-          ? [...heroScenario.tickerMessages, `Залишилось: ${countdown}`]
-          : heroScenario.tickerMessages;
-      })()
-    : [];
+  // 05.12.2026 (Павел): лише фраза акції, без рядка «Залишилось: N днів» —
+  // таймер уже є в банері на головній.
+  const tickerMessages = heroScenario ? heroScenario.tickerMessages : [];
   const [tickerIndex, setTickerIndex] = useState(0);
   const [tickerVisible, setTickerVisible] = useState(true);
   const bannerRef = useRef<HTMLDivElement>(null);

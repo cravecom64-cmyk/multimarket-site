@@ -82,6 +82,11 @@ export interface Product {
   // пряма альтернатива) — використовується в блоці "Схожі товари" замість
   // випадкового топу по замовленнях у категорії
   similarWith?: string[];
+  // 05.12.2026: ручна заміна для ПРИХОВАНОГО товару (сторінка «тимчасово
+  // недоступний»). Масив id — показуємо першими; [] — заміни немає, лише
+  // посилання на розділ; поля немає — автопідбір (getHiddenReplacements).
+  replacements?: string[];
+  replacementsTitle?: string;
   // Кольорові варіанти товару — якщо задано, на сторінці товару показуються
   // свотчі вибору кольору, що перемикають фото. hex — колір кружечка-свотча,
   // image — головне (hero) фото товару саме в цьому кольорі. images —
@@ -342,4 +347,47 @@ export function getWeightKg(p: Product): number | null {
   const v = parseFloat(m[1]);
   if (!isFinite(v)) return null;
   return m[2].toLowerCase() === "кг" ? v : v / 1000;
+}
+
+
+// ==================== Заміна для прихованого товару (05.12.2026, ТЗ Павла) ====================
+// Ключові слова типу товару — за ними автопідбір шукає «той самий тип».
+// Порядок важливий: специфічніші типи — раніше («знищувач комарів … лампа-пастка» — не лампа,
+// «радіо-ліхтар» — радіо).
+const TYPE_KEYWORDS = [
+  "комар", "вичісув", "радіо", "зарядна станція", "дбж", "повербанк", "павербанк", "сонячна панель", "камін", "ялинк",
+  "гірлянд", "нічник", "лампа", "ліхтар", "вентилятор", "кондиціонер", "обігрівач", "свічк", "ваги",
+  "рукавичк", "гамак", "шланг", "обприскувач", "мийка високого тиску", "щітк", "дозатор", "блендер", "простирадло",
+];
+const typeOf = (name: string) => {
+  const n = name.toLowerCase();
+  return TYPE_KEYWORDS.find((k) => n.includes(k)) ?? null;
+};
+const available = (p: Product) => !p.isHidden && p.inStock !== false;
+
+export function getHiddenReplacements(product: Product, limit = 4): { title: string; items: Product[] } {
+  const defaultTitle = "Схожі товари в наявності";
+  // 1) ручна заміна
+  if (Array.isArray(product.replacements)) {
+    const manual = product.replacements
+      .map((id) => products.find((p) => p.id === id))
+      .filter((p): p is Product => !!p && p.id !== product.id && available(p))
+      .slice(0, limit);
+    if (manual.length > 0 || product.replacements.length === 0) {
+      return { title: product.replacementsTitle || defaultTitle, items: manual };
+    }
+    // усі ручні заміни теж зникли — падаємо в автопідбір
+  }
+  // 2) автопідбір: лише товари того самого типу (ключове слово в назві), найближчі за ціною.
+  // Добір «та сама категорія ±50% ціни» (п.3 ТЗ) вимкнено: на живих даних він підсовував
+  // випадкові товари (вентилятор → швабра, бант → гірлянда-штора). Немає того ж типу —
+  // показуємо лише посилання на розділ.
+  const pool = visibleProducts().filter((p) => p.id !== product.id && available(p));
+  const type = typeOf(product.name);
+  const out: Product[] = type
+    ? pool
+        .filter((p) => typeOf(p.name) === type || p.name.toLowerCase().includes(type))
+        .sort((a, b) => Math.abs(a.price - product.price) - Math.abs(b.price - product.price))
+    : [];
+  return { title: defaultTitle, items: out.slice(0, limit) };
 }

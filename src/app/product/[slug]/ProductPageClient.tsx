@@ -19,6 +19,7 @@ import {
   getRelatedProducts,
   getCrossSellProducts,
   getBundleProducts,
+  getHiddenReplacements,
   variantLabel,
 } from "@/lib/products";
 import { codDeposit } from "@/lib/checkout";
@@ -75,20 +76,36 @@ export function ProductPageClient() {
     // Сам прихований товар не продаємо (кнопки купівлі немає), але людина,
     // що прийшла за старим посиланням (Google, ChatGPT), бачить схожі
     // товари з наявності замість глухого кута.
-    const hiddenAlternatives = getRelatedProducts(product, 4).filter(
-      (p) => p.inStock !== false
-    );
+    // 05.12.2026 (ТЗ Павла): назва й приглушене фото товару над плашкою;
+    // заміна — ручна (products.json → replacements) або автопідбір того ж
+    // типу товару; нічого схожого — лише посилання на розділ.
+    const { title: altTitle, items: hiddenAlternatives } = getHiddenReplacements(product, 4);
     return (
-      <div className="px-4 py-20 text-center">
-        <div className="text-4xl mb-4">😕</div>
-        <div className="text-lg font-bold">Цей товар тимчасово недоступний</div>
-        <div className="text-sm text-gray-500 mt-2">
-          Можливо, він закінчився у постачальника або ми його оновлюємо.
+      <div className="px-4 pt-6 pb-20">
+        <div className="flex items-center gap-3">
+          {product.image && (
+            <div className="relative w-24 h-24 flex-shrink-0 rounded-xl overflow-hidden bg-gray-100">
+              <Image
+                src={product.image}
+                alt={product.name}
+                fill
+                sizes="96px"
+                className="object-cover grayscale opacity-60"
+              />
+            </div>
+          )}
+          <h1 className="text-[15px] font-bold leading-snug text-gray-500">{product.name}</h1>
+        </div>
+        <div className="mt-4 rounded-xl bg-gray-50 border border-gray-100 px-4 py-4 text-center">
+          <div className="text-base font-bold">Цей товар тимчасово недоступний</div>
+          <div className="text-[13px] text-gray-500 mt-1">
+            Можливо, він закінчився у постачальника або ми його оновлюємо.
+          </div>
         </div>
         {hiddenAlternatives.length > 0 && (
-          <div className="mt-6 text-left">
-            <div className="text-[13px] font-extrabold">👀 Схожі товари в наявності</div>
-            <div className="grid grid-cols-2 gap-2 mt-2">
+          <div className="mt-6">
+            <div className="text-[14px] font-extrabold leading-snug">{altTitle}</div>
+            <div className="grid grid-cols-2 gap-2 mt-2.5">
               {hiddenAlternatives.map((p) => (
                 <ProductCard
                   key={p.id}
@@ -110,12 +127,14 @@ export function ProductPageClient() {
             </div>
           </div>
         )}
-        <Link
-          href={`/category/${product.category}`}
-          className="inline-block mt-4 text-emerald-500 font-semibold text-sm"
-        >
-          ← {product.categoryName}: усі товари
-        </Link>
+        <div className="text-center">
+          <Link
+            href={`/category/${product.category}`}
+            className="inline-block mt-5 text-emerald-600 font-semibold text-sm"
+          >
+            ← {product.categoryName}: усі товари
+          </Link>
+        </div>
       </div>
     );
   }

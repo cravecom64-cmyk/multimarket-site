@@ -34,8 +34,11 @@ const key = process.env.SUPABASE_SECRET_KEY;
 const commit = process.env.VERCEL_GIT_COMMIT_SHA?.slice(0, 7) ?? null;
 
 const num = (v) => (v === null || v === undefined || v === "" ? null : Number(v));
-const same = (a, b) => (a ?? null) === (b ?? null) || (typeof a === "number" && typeof b === "number" && Math.abs(a - b) < 0.005);
-const FIELDS = ["name", "category", "our_url", "price", "buy_price", "is_hidden", "hidden_reason", "old_price", "has_variants"];
+const same = (a, b) =>
+  (a ?? null) === (b ?? null) ||
+  (typeof a === "number" && typeof b === "number" && Math.abs(a - b) < 0.005) ||
+  (typeof a === "object" && typeof b === "object" && a !== null && b !== null && JSON.stringify(a) === JSON.stringify(b));
+const FIELDS = ["name", "category", "our_url", "price", "buy_price", "is_hidden", "hidden_reason", "old_price", "has_variants", "replacements", "replacements_title"];
 
 // Варіанти з власними цінами (розміри тощо): будь-який вкладений об'єкт з
 // price/buyPrice. Адмінка центру таким товарам не дає правити ціну одним полем.
@@ -75,6 +78,9 @@ async function main() {
           hidden_reason: p.isHidden ? p.hiddenReason ?? null : null,
           old_price: num(p.oldPrice),
           has_variants: hasVariants(p),
+          // 05.12.2026: ручна заміна для прихованого товару (редагується в командному центрі)
+          replacements: Array.isArray(p.replacements) ? p.replacements : null,
+          replacements_title: typeof p.replacementsTitle === "string" ? p.replacementsTitle : null,
         },
       ])
     );

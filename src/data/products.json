@@ -1592,7 +1592,8 @@
       "/products/tt07/specs-card.jpg"
     ],
     "isHidden": true,
-    "hiddenReason": "out_of_stock"
+    "hiddenReason": "out_of_stock",
+    "replacements": []
   },
   {
     "id": "tt08",
@@ -1856,7 +1857,13 @@
       }
     ],
     "isHidden": true,
-    "hiddenReason": "out_of_stock"
+    "hiddenReason": "out_of_stock",
+    "replacements": [
+      "bk29",
+      "bk51",
+      "bk47",
+      "g12"
+    ]
   },
   {
     "id": "bk08",
@@ -3241,7 +3248,14 @@
       "/products/bk34/diagram.jpg"
     ],
     "isHidden": true,
-    "hiddenReason": "out_of_stock"
+    "hiddenReason": "out_of_stock",
+    "replacements": [
+      "bk42",
+      "bk52",
+      "bk43",
+      "bk53"
+    ],
+    "replacementsTitle": "ДБЖ для роутера зараз немає. Автономне живлення в наявності:"
   },
   {
     "id": "bk35",
@@ -3297,7 +3311,14 @@
       "/products/bk35/angle2.jpg"
     ],
     "isHidden": true,
-    "hiddenReason": "out_of_stock"
+    "hiddenReason": "out_of_stock",
+    "replacements": [
+      "bk42",
+      "bk52",
+      "bk43",
+      "bk53"
+    ],
+    "replacementsTitle": "ДБЖ для роутера зараз немає. Автономне живлення в наявності:"
   },
   {
     "id": "bk36",
@@ -5478,7 +5499,13 @@
         "body": "**Чи гріє камін?**\nНі, це декоративний LED-камін: світло без нагріву, диму й запаху.\n\n**Чи є батарейки в комплекті?**\nНі, потрібні 3 батарейки типу C, або живлення через USB.\n\n**Коли відправите?**\nВідправка Новою поштою за 1-3 дні. Повернути товар можна протягом 14 днів."
       }
     ],
-    "hiddenReason": "out_of_stock"
+    "hiddenReason": "out_of_stock",
+    "replacements": [
+      "ny37",
+      "ny05",
+      "ny07",
+      "ny08"
+    ]
   },
   {
     "id": "ny07",

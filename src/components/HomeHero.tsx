@@ -11,6 +11,21 @@
 import Image from "next/image";
 import Link from "next/link";
 import { useHomeSeason } from "@/lib/season";
+import { NY_GARLAND_FROM, NY_MAX_DISCOUNT, BK_E27_LAMP_FROM, BK_POWERBANK_MAX } from "@/lib/homeOffer";
+
+// 05.12.2026 (ТЗ п.6): конкретний офер замість слоганів; числа — з каталогу при збірці.
+const NBSP = "\u00A0";
+const NY_TITLE =
+  NY_GARLAND_FROM && NY_MAX_DISCOUNT
+    ? `Гірлянди від ${NY_GARLAND_FROM}${NBSP}₴ і знижки до ${NY_MAX_DISCOUNT}%`
+    : NY_GARLAND_FROM
+      ? `Гірлянди від ${NY_GARLAND_FROM}${NBSP}₴`
+      : "Гірлянди та новорічний декор";
+const BK_TITLE = `2 товари для блекауту${NBSP}– мінус${NBSP}10%`;
+const BK_SUB = [
+  BK_E27_LAMP_FROM ? `Аварійні лампи в патрон E27 від ${BK_E27_LAMP_FROM}${NBSP}₴` : "Аварійні лампи в патрон E27",
+  BK_POWERBANK_MAX ? `павербанки до ${BK_POWERBANK_MAX}${NBSP}мА·год` : "павербанки",
+].join(" і ");
 
 // Детерміновані «випадкові» значення — однакові на сервері й у браузері,
 // щоб не було розбіжностей при гідрації.
@@ -91,9 +106,9 @@ function NewYearBanner({ countdown }: { countdown: string | null }) {
       <GarlandLights />
       <div className="relative z-10 grid grid-cols-[1fr_auto] items-center gap-2 px-5 pt-10 pb-6 md:px-7 md:pt-12 md:pb-8">
         <div className="min-w-0">
-          <div className="hero-eyebrow">Новорічний розпродаж</div>
-          <h1 className="hero-title mt-2">Свято, яке світиться</h1>
-          <p className="hero-sub mt-2.5">Гірлянди та декор зі знижками до 31&nbsp;грудня</p>
+          <div className="hero-eyebrow">Новорічний розпродаж <span className="whitespace-nowrap">до 31 грудня</span></div>
+          <h1 className="hero-title hero-title-offer mt-2">{NY_TITLE}</h1>
+          <p className="hero-sub mt-2.5">Роса-нитка, штори, вуличні гірлянди та декор · Нова Пошта 1–3{NBSP}дні</p>
           <p className="hero-timer mt-3.5" aria-live="polite">
             До кінця акції: <span className="font-bold text-[#F5C46B]">{countdown ?? " "}</span>
           </p>
@@ -129,11 +144,11 @@ function BlackoutBanner({ wide }: { wide: boolean }) {
         <div className={`min-w-0 ${wide ? "" : "md:order-2"}`}>
           <div className="hero-eyebrow">Сезон відключень</div>
           {wide ? (
-            <h1 className="hero-title mt-2">Світло, коли його вимкнули</h1>
+            <h1 className="hero-title hero-title-offer mt-2">{BK_TITLE}</h1>
           ) : (
-            <h2 className="hero-title hero-title-sm mt-2">Світло, коли його вимкнули</h2>
+            <h2 className="hero-title hero-title-sm mt-2">{BK_TITLE}</h2>
           )}
-          <p className="hero-sub mt-2.5">Аварійні лампи та павербанки</p>
+          <p className="hero-sub mt-2.5">{BK_SUB}</p>
           <Link href="/category/blackout" className="hero-btn hero-btn-ghost mt-5">
             До розділу «Блекаут»
           </Link>

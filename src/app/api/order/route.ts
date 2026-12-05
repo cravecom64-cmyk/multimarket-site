@@ -1,9 +1,13 @@
 import { NextRequest, NextResponse } from "next/server";
 import { createClient } from "@supabase/supabase-js";
 import productsData from "@/data/products.json";
-import { findPriceMismatch, getPaymentSplit, PRICE_CHANGED_MESSAGE, type PaymentSplit } from "@/lib/checkout";
+import { findPriceMismatch, getPaymentSplit, lineTotal, PRICE_CHANGED_MESSAGE, type PaymentSplit } from "@/lib/checkout";
 import { payLinkUrl } from "@/lib/payLink";
 import { variantLabel } from "@/lib/products";
+
+type CardLite = { id: string; name: string; price?: number; buyPrice?: number; bundleItems?: { id: string; qty: number }[] };
+const CARD_BY_ID = new Map((productsData as unknown as CardLite[]).map((p) => [p.id, p]));
+const getProductById = (id: string) => CARD_BY_ID.get(id.split("__")[0]);
 
 // Мапа товарів за id — для перевірки, що покупець не оформлює замовлення
 // на прихований/видалений товар (пряме посилання на стару/прибрану картку).
@@ -118,12 +122,47 @@ async function saveOrderToSupabase(
             cheapest = data;
           }
         }
+        // 05.12.2026: готовий набір — у замовлення пишемо склад з посиланнями
+        // постачальника по кожному компоненту (CRM і «як оформити у постачальника»).
+        const setCard = item.id ? getProductById(item.id) : undefined;
+        let components: Record<string, unknown>[] | null = null;
+        if (setCard?.bundleItems?.length) {
+          components = await Promise.all(
+            setCard.bundleItems.map(async (c) => {
+              const { data } = await supabase
+                .from("product_cheapest_supplier")
+                .select("supplier_name, supplier_price, supplier_url")
+                .eq("product_id", c.id)
+                .maybeSingle();
+              const comp = getProductById(c.id);
+              return {
+                product_id: c.id,
+                name: comp?.name ?? c.id,
+                qty: c.qty * item.quantity,
+                price: comp?.price ?? null,
+                supplier_name: data?.supplier_name ?? null,
+                supplier_price: data?.supplier_price ?? comp?.buyPrice ?? null,
+                supplier_url: data?.supplier_url ?? null,
+              };
+            })
+          );
+          const sups = [...new Set(components.map((c) => c.supplier_name).filter(Boolean))];
+          const perSet = setCard.bundleItems.reduce((sum, c, i) => sum + Number(components![i].supplier_price ?? NaN) * c.qty, 0);
+          cheapest = {
+            supplier_name: sups.length === 1 ? String(sups[0]) : sups.join(" + "),
+            supplier_price: Number.isFinite(perSet) ? perSet : (null as unknown as number),
+            supplier_url: null as unknown as string,
+          };
+        }
         return {
           order_id: orderId,
           product_id: item.id ?? null,
+          components,
           product_name_snap: item.name,
           qty: item.quantity,
-          price_snap: item.price,
+          // 05.12.2026: ціна одиниці з урахуванням знижки за кількість
+          // (549 ₴ за 2 шт → 274.5), щоб price_snap × qty = сума рядка в CRM і центрі
+          price_snap: Math.round((lineTotal(item) / item.quantity) * 100) / 100,
           supplier_name_snap: cheapest?.supplier_name ?? null,
           supplier_price_snap: cheapest?.supplier_price ?? null,
           supplier_url_snap: cheapest?.supplier_url ?? null,
@@ -487,12 +526,12 @@ export async function POST(req: NextRequest) {
     const itemsText = body.items
       .map(
         (item) =>
-          `  • ${sanitize(item.name)} × ${item.quantity} = ${item.price * item.quantity}₴`
+          `  • ${sanitize(item.name)} × ${item.quantity} = ${lineTotal(item)}₴${lineTotal(item) < item.price * item.quantity ? " (знижка за кількість)" : ""}`
       )
       .join("\n");
 
     const calculatedTotal = body.items.reduce(
-      (sum, item) => sum + item.price * item.quantity, 0
+      (sum, item) => sum + lineTotal(item), 0
     );
 
     // Спосіб оплати обирає клієнт (рішення Павла 28.11.2026): повністю онлайн

@@ -21,8 +21,13 @@ import {
   getBundleProducts,
   getHiddenReplacements,
   variantLabel,
+  isBundle,
+  getBundleComponents,
+  bundleSeparateTotal,
+  getBundlesContaining,
+  bundleShortName,
 } from "@/lib/products";
-import { codDeposit } from "@/lib/checkout";
+import { codDeposit, lineTotal, qtyTiers } from "@/lib/checkout";
 
 export function ProductPageClient() {
   const params = useParams();
@@ -30,6 +35,8 @@ export function ProductPageClient() {
   const product = getProductBySlug(slug);
   const { addItem, setIsCartOpen } = useCart();
   const [selectedColor, setSelectedColor] = useState(0);
+  // 05.12.2026: обрана ступінь кількості (товари з qtyPrices — лампи AY-914 / AY-915)
+  const [tierQty, setTierQty] = useState(1);
   const [selectedImage, setSelectedImage] = useState(0);
   const [lightboxOpen, setLightboxOpen] = useState(false);
   const [selectedSizeIndex, setSelectedSizeIndex] = useState(() => {
@@ -156,8 +163,25 @@ export function ProductPageClient() {
   const hasSizes = Boolean(product.sizes && product.sizes.length > 0);
   const activeSize = hasSizes ? product.sizes![selectedSizeIndex] ?? product.sizes![0] : undefined;
   const effectivePrice = activeSize ? activeSize.price : product.price;
-  const effectiveOldPrice = activeSize ? activeSize.oldPrice : product.oldPrice;
+  // 05.12.2026: готовий набір — закреслена ціна = сума компонентів окремо за
+  // поточними цінами каталогу (а не збережене число, яке могло застаріти).
+  const isSet = isBundle(product);
+  const setComponents = isSet ? getBundleComponents(product) : [];
+  const setSeparate = isSet ? bundleSeparateTotal(product) : 0;
+  const effectiveOldPrice = isSet
+    ? setSeparate > effectivePrice
+      ? setSeparate
+      : null
+    : activeSize
+      ? activeSize.oldPrice
+      : product.oldPrice;
   const cartItemId = activeSize ? `${product.id}__${activeSize.slug}` : product.id;
+  // 05.12.2026: знижка за кількість (lib/checkout qtyTiers)
+  const tiers = activeSize ? null : qtyTiers(product.id);
+  const buyQty = tiers ? tierQty : 1;
+  const lineNow = tiers ? lineTotal({ id: product.id, price: effectivePrice, quantity: buyQty }) : effectivePrice;
+  const lineOld = effectiveOldPrice ? effectiveOldPrice * buyQty : null;
+  const setsWithThis = isSet ? [] : getBundlesContaining(product.id);
 
   // ДОДАНО 24.11.2026 (запит Павла, гіпотеза #2 контекстолога): прозорість
   // передоплати — показуємо умову оплати вже на картці товару, а не тільки
@@ -166,7 +190,7 @@ export function ProductPageClient() {
   // текст автоматично лишається правильним і для VIBER-SHOP товарів
   // (forceFullPayment) і для рідкісного випадку, коли маржа обмежує депозит
   // нижче стандартних 200₴.
-  const singleItemForPayment = [{ id: cartItemId, price: effectivePrice, quantity: 1 }];
+  const singleItemForPayment = [{ id: cartItemId, price: effectivePrice, quantity: buyQty }];
   // З 28.11.2026: −5% за повну онлайн-оплату + чи доступна оплата при отриманні.
   const cardCodDeposit = codDeposit(singleItemForPayment);
 
@@ -175,7 +199,7 @@ export function ProductPageClient() {
     : 0;
   const savings = effectiveOldPrice ? effectiveOldPrice - effectivePrice : 0;
   const FREE_SHIPPING = 2000;
-  const remaining = Math.max(0, FREE_SHIPPING - effectivePrice);
+  const remaining = Math.max(0, FREE_SHIPPING - lineNow);
   const hasColors = product.colors && product.colors.length > 0;
   const activeImage = hasColors ? product.colors![selectedColor].image : product.image;
   // Галерея з декількох фото. Для товару з кольорами — це фото ЦЬОГО
@@ -616,8 +640,9 @@ export function ProductPageClient() {
           </span>
           {effectiveOldPrice && (
             <>
-              <span className="text-sm text-gray-400 line-through">
-                {effectiveOldPrice}₴
+              <span className="text-sm text-gray-400">
+                {isSet && "Окремо: "}
+                <span className="line-through">{effectiveOldPrice}₴</span>
               </span>
               <span className="bg-amber-50 text-amber-600 text-[10px] px-2 py-0.5 rounded font-bold">
                 Економія {savings}₴
@@ -661,6 +686,66 @@ export function ProductPageClient() {
         </div>
       )}
 
+      {/* 05.12.2026: знижка за кількість — вибір 1/2/3 шт з ціною ступені */}
+      {tiers && (
+        <div className="px-4 mt-3">
+          <span className="text-gray-400 text-xs font-semibold">Кількість:</span>
+          <div className="grid grid-cols-3 gap-1.5 mt-1.5">
+            {tiers.prices.map((tp, i) => (
+              <button
+                key={i}
+                onClick={() => setTierQty(i + 1)}
+                className={`rounded-lg border-2 px-2 py-2 text-center transition-colors ${
+                  tierQty === i + 1 ? "border-emerald-500 bg-emerald-50" : "border-gray-200"
+                }`}
+              >
+                <div className="text-xs font-bold">{i + 1} шт</div>
+                <div className="text-sm font-black">{tp}₴</div>
+              </button>
+            ))}
+          </div>
+          <div className="text-[11px] text-emerald-700 font-semibold mt-1.5">
+            {tiers.prices.length} шт – {Math.floor(tiers.prices[tiers.prices.length - 1] / tiers.prices.length)} ₴ за лампу
+          </div>
+        </div>
+      )}
+
+      {/* 05.12.2026: склад готового набору */}
+      {isSet && setComponents.length > 0 && (
+        <div className="mx-4 mt-3 rounded-xl border border-gray-100 bg-gray-50 p-3">
+          <div className="text-xs font-extrabold">Що в наборі</div>
+          <div className="mt-2 flex flex-col gap-2">
+            {setComponents.map(({ product: c, qty }) => (
+              <Link key={c.id} href={`/product/${c.slug}`} className="flex items-center gap-2.5">
+                <div className="relative w-11 h-11 flex-shrink-0 rounded-lg overflow-hidden bg-white border border-gray-100">
+                  {c.image && <Image src={c.image} alt={c.name} fill sizes="44px" className="object-cover" />}
+                </div>
+                <div className="flex-1 min-w-0 text-[12px] leading-snug">
+                  <span className="font-bold">{qty} шт</span> · {c.name}
+                </div>
+                <div className="text-[11px] text-gray-400 flex-shrink-0">{c.price * qty}₴</div>
+              </Link>
+            ))}
+          </div>
+          <div className="mt-2.5 pt-2 border-t border-gray-200 flex justify-between text-[12px]">
+            <span className="text-gray-500">Окремо: <span className="line-through">{setSeparate}₴</span></span>
+            <span className="font-bold text-emerald-700">Економія {setSeparate - effectivePrice}₴</span>
+          </div>
+          <div className="text-[10px] text-gray-400 mt-1">Усі товари набору приходять однією посилкою.</div>
+        </div>
+      )}
+
+      {/* 05.12.2026: компонент готового набору — посилання на набір */}
+      {setsWithThis.length > 0 && (
+        <div className="mx-4 mt-3 flex flex-col gap-1">
+          {setsWithThis.map((b) => (
+            <Link key={b.id} href={`/product/${b.slug}`} className="text-[12px] font-semibold text-emerald-700 underline-offset-2 hover:underline">
+              Входить у {bundleShortName(b).replace(/^Набір/, "набір")} – економія {bundleSeparateTotal(b) - b.price} ₴ →
+            </Link>
+          ))}
+        </div>
+      )}
+
       {/* Free shipping progress */}
       <div className="mx-4 mt-3 bg-emerald-50 rounded-lg p-2.5 border border-emerald-200">
         {remaining > 0 ? (
@@ -673,12 +758,12 @@ export function ProductPageClient() {
               <div
                 className="bg-gradient-to-r from-emerald-500 to-emerald-600 h-full rounded-full"
                 style={{
-                  width: `${Math.min(100, (effectivePrice / FREE_SHIPPING) * 100)}%`,
+                  width: `${Math.min(100, (lineNow / FREE_SHIPPING) * 100)}%`,
                 }}
               />
             </div>
             <div className="text-[9px] text-gray-400 mt-1">
-              {effectivePrice}₴ з {FREE_SHIPPING}₴ · Додай ще 1 товар!
+              {lineNow}₴ з {FREE_SHIPPING}₴ · Додай ще 1 товар!
             </div>
           </>
         ) : (
@@ -963,17 +1048,17 @@ export function ProductPageClient() {
       {/* Sticky Bottom CTA */}
       <div className="fixed bottom-16 left-1/2 -translate-x-1/2 w-full max-w-[480px] sm:max-w-[560px] md:max-w-[680px] lg:max-w-[820px] bg-white border-t border-gray-200 px-4 py-2.5 flex items-center gap-3 z-40">
         <div className="flex-shrink-0">
-          {effectiveOldPrice && (
+          {lineOld && (
             <div className="text-[9px] text-gray-400 line-through">
-              {effectiveOldPrice}₴
+              {lineOld}₴
             </div>
           )}
           <div
             className={`text-lg font-black ${
-              effectiveOldPrice ? "text-red-500" : ""
+              lineOld ? "text-red-500" : ""
             }`}
           >
-            {effectivePrice}₴
+            {lineNow}₴
           </div>
         </div>
         <button
@@ -989,7 +1074,7 @@ export function ProductPageClient() {
               slug: product.slug,
               category: product.category,
               categoryName: product.categoryName,
-            });
+            }, buyQty);
             setIsCartOpen(true);
           }}
           disabled={!inStock}

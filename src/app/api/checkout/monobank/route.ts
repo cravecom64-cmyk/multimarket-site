@@ -1,6 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 import { createInvoice } from "@/lib/monobank";
-import { discountedUnitPrice, findPriceMismatch, getPaymentSplit, PRICE_CHANGED_MESSAGE } from "@/lib/checkout";
+import { findPriceMismatch, getPaymentSplit, payBasketLines, PRICE_CHANGED_MESSAGE } from "@/lib/checkout";
 import { storedPayMode } from "@/lib/orderPayMode";
 
 // Той самий rate-limit підхід, що й у /api/order — окремий лічильник,
@@ -111,11 +111,12 @@ export async function POST(req: NextRequest) {
             code: "deposit",
           },
         ]
-      : body.items.map((i, idx) => ({
-          name: i.name.slice(0, 128),
-          qty: i.quantity,
-          // повна оплата — ціна зі знижкою 5% (сума кошика = amount)
-          sum: Math.round(discountedUnitPrice(i.price) * 100),
+      : payBasketLines(body.items).map((l, idx) => ({ l, i: body.items[idx], idx })).map(({ l, i, idx }) => ({
+          name: l.name.slice(0, 128),
+          qty: l.qty,
+          // повна оплата — ціна зі знижкою 5% (сума кошика = amount); рядок зі
+          // знижкою за кількість — одна позиція на суму рядка (payBasketLines)
+          sum: Math.round(l.unitPrice * 100),
           unit: "шт",
           // Код позиції — обов'язковий, бо на акаунті увімкнена фіскалізація.
           // Беремо id товару з каталогу; якщо його немає (не мало б траплятись

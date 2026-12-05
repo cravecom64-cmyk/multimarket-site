@@ -122,7 +122,7 @@ export async function GET() {
       <g:image_link>${image}</g:image_link>
       <g:availability>${availability}</g:availability>
       <g:price>${p.price} UAH</g:price>
-      <g:condition>new</g:condition>
+      <g:condition>new</g:condition>${p.bundleItems?.length ? "\n      <g:is_bundle>yes</g:is_bundle>" : ""}
       <g:identifier_exists>no</g:identifier_exists>
       <g:google_product_category>${gpc}</g:google_product_category>
       <g:product_type>${escapeXml(p.categoryName)}</g:product_type>

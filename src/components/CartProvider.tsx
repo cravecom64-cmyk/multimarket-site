@@ -4,6 +4,7 @@ import { createContext, useContext, useState, useCallback, ReactNode } from "rea
 import { trackAddToCart } from "@/lib/pixel";
 import { trackAddToCart as trackAddToCartGA4 } from "@/lib/ga4";
 import { trackAddToCartEvent } from "@/lib/analytics";
+import { lineTotal } from "@/lib/checkout";
 
 export interface CartItem {
   // Унікальний ключ рядка кошика. Для звичайного товару = product.id.
@@ -31,7 +32,7 @@ export interface CartItem {
 
 interface CartContextType {
   items: CartItem[];
-  addItem: (item: Omit<CartItem, "quantity">) => void;
+  addItem: (item: Omit<CartItem, "quantity">, quantity?: number) => void;
   removeItem: (id: string) => void;
   updateQuantity: (id: string, quantity: number) => void;
   clearCart: () => void;
@@ -47,7 +48,8 @@ export function CartProvider({ children }: { children: ReactNode }) {
   const [items, setItems] = useState<CartItem[]>([]);
   const [isCartOpen, setIsCartOpen] = useState(false);
 
-  const addItem = useCallback((item: Omit<CartItem, "quantity">) => {
+  const addItem = useCallback((item: Omit<CartItem, "quantity">, quantity = 1) => {
+    const add = Math.max(1, Math.floor(quantity));
     // Для трекінгу завжди використовуємо реальний id товару з каталогу
     // (productId), а не складений ключ рядка кошика id__sizeSlug —
     // аналітика має бачити один і той самий товар незалежно від розміру.
@@ -69,10 +71,10 @@ export function CartProvider({ children }: { children: ReactNode }) {
       const existing = prev.find((i) => i.id === item.id);
       if (existing) {
         return prev.map((i) =>
-          i.id === item.id ? { ...i, quantity: i.quantity + 1 } : i
+          i.id === item.id ? { ...i, quantity: i.quantity + add } : i
         );
       }
-      return [...prev, { ...item, quantity: 1 }];
+      return [...prev, { ...item, quantity: add }];
     });
   }, []);
 
@@ -93,7 +95,8 @@ export function CartProvider({ children }: { children: ReactNode }) {
   const clearCart = useCallback(() => setItems([]), []);
 
   const totalItems = items.reduce((sum, i) => sum + i.quantity, 0);
-  const totalPrice = items.reduce((sum, i) => sum + i.price * i.quantity, 0);
+  // 05.12.2026: сума рядка — з урахуванням знижки за кількість (lib/checkout lineTotal)
+  const totalPrice = items.reduce((sum, i) => sum + lineTotal(i), 0);
 
   return (
     <CartContext.Provider

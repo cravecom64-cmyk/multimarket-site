@@ -6,7 +6,8 @@ import { useState, useMemo } from "react";
 import { ProductCard } from "@/components/ProductCard";
 import { Footer } from "@/components/Footer";
 import { InfiniteScrollRow } from "@/components/InfiniteScrollRow";
-import { getProductsByCategory, categories, getCrossSellProducts } from "@/lib/products";
+import Image from "next/image";
+import { getProductsByCategory, categories, getCrossSellProducts, isBundle, getBundleComponents, bundleSeparateTotal, bundleShortName } from "@/lib/products";
 import { usePopularityMap, rankProducts } from "@/lib/popularityClient";
 import { renderDetailBody } from "@/lib/detailBody";
 import categoryGuides from "@/data/category-guides.json";
@@ -47,7 +48,10 @@ export function CategoryPageClient() {
 
   const category = categories.find((c) => c.slug === slug);
   const meta = categoryMeta[slug];
-  const products = getProductsByCategory(slug);
+  // 05.12.2026: готові набори — окремим блоком над товарами, у сітці їх не дублюємо
+  const allInCategory = getProductsByCategory(slug);
+  const sets = allInCategory.filter((p) => isBundle(p)).sort((a, b) => a.price - b.price);
+  const products = allInCategory.filter((p) => !isBundle(p));
 
   const sorted = useMemo(() => {
     const arr = [...products];
@@ -137,6 +141,42 @@ export function CategoryPageClient() {
           </div>
           <span className="text-white text-base">→</span>
         </div>
+      )}
+
+      {/* 05.12.2026: «Готові набори» — першими, над товарами */}
+      {sets.length > 0 && (
+        <section id="nabory" className="px-3 mt-4 scroll-mt-28">
+          <h2 className="text-[15px] font-extrabold">Готові набори</h2>
+          <p className="text-[11px] text-gray-500 mt-0.5">Усе потрібне на відключення однією посилкою – дешевше, ніж окремо</p>
+          <div className="mt-2.5 flex flex-col gap-2.5">
+            {sets.map((b) => {
+              const sep = bundleSeparateTotal(b);
+              return (
+                <Link key={b.id} href={`/product/${b.slug}`} className="flex gap-3 rounded-xl border border-gray-100 bg-gray-50 p-2.5">
+                  <div className="relative w-24 h-24 flex-shrink-0 rounded-lg overflow-hidden bg-white">
+                    {b.image && <Image src={b.image} alt={b.name} fill sizes="96px" className="object-cover" />}
+                  </div>
+                  <div className="flex-1 min-w-0">
+                    <div className="text-[13px] font-extrabold leading-tight">{bundleShortName(b)}</div>
+                    <div className="text-[11px] text-gray-500 mt-0.5">{b.shortDesc}</div>
+                    <div className="text-[11px] text-gray-600 mt-1 line-clamp-3">
+                      {getBundleComponents(b).map(({ qty, label }) => `${qty} × ${label}`).join(" · ")}
+                    </div>
+                    <div className="mt-1.5 flex items-baseline gap-2 flex-wrap">
+                      <span className="text-[16px] font-black text-red-500">{b.price}₴</span>
+                      {sep > b.price && (
+                        <>
+                          <span className="text-[11px] text-gray-400">Окремо: <span className="line-through">{sep}₴</span></span>
+                          <span className="text-[11px] font-bold text-emerald-700">Економія {sep - b.price}₴</span>
+                        </>
+                      )}
+                    </div>
+                  </div>
+                </Link>
+              );
+            })}
+          </div>
+        </section>
       )}
 
       {/* Sort Bar */}

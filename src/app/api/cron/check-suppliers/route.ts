@@ -1221,6 +1221,18 @@ async function handleGet(req: NextRequest) {
     }
   }
 
+  // 05.12.2026: готові набори (bundleItems) не мають власних посилань постачальника —
+  // набір «в наявності», лише коли в наявності КОЖЕН компонент. Якщо наявність
+  // якогось компонента в цьому прогоні не перевірялась (щогодинний режим — лише
+  // вивантаження), набір не чіпаємо.
+  type BundleCard = { id: string; price: number; oldPrice?: number | null; buyPrice: number; bundleItems?: { id: string; qty: number }[] };
+  const bundleCards = (productsData as unknown as BundleCard[]).filter((p) => Array.isArray(p.bundleItems) && p.bundleItems.length > 0);
+  for (const b of bundleCards) {
+    const states = b.bundleItems!.map((c) => productAnyInStock.get(c.id));
+    if (states.some((x) => x === undefined)) continue;
+    productAnyInStock.set(b.id, states.every(Boolean));
+  }
+
   const productsMetaById = new Map(
     (productsData as Array<{ id: string; isHidden?: boolean; hiddenReason?: string }>).map((p) => [p.id, p])
   );
@@ -1332,6 +1344,18 @@ async function handleGet(req: NextRequest) {
     console.error("[check-suppliers] rrc auto-raise failed:", err instanceof Error ? err.message : err);
   }
   const rrcRaisedIds = new Set(rrcUpdates.map((u) => u.id));
+
+  // 05.12.2026: закупка набору = сума закупок компонентів (з урахуванням оновлень вище)
+  {
+    const buyNow = new Map((productsData as Array<{ id: string; buyPrice?: number }>).map((p) => [p.id, Number(p.buyPrice)]));
+    for (const u of buyUpdates) buyNow.set(u.id, u.to);
+    for (const b of bundleCards) {
+      const sum = b.bundleItems!.reduce((s, c) => s + (buyNow.get(c.id) ?? NaN) * c.qty, 0);
+      if (!Number.isFinite(sum) || sum <= 0) continue;
+      const rounded = Math.round(sum * 100) / 100;
+      if (Math.abs(rounded - Number(b.buyPrice)) >= 0.5) buyUpdates.push({ id: b.id, from: Number(b.buyPrice), to: rounded, supplier: "сума компонентів набору" });
+    }
+  }
 
   const visibilityLines: string[] = [...orphanColorLines];
   const buyLines: string[] = [];
@@ -1465,6 +1489,49 @@ async function handleGet(req: NextRequest) {
       });
     }
 
+    // ---- 05.12.2026: набори і знижка за кількість — маржа нижче 35% ----
+    // Набір: якщо закупка (сума компонентів) дає маржу < 35% — пропозиція підняти
+    // ціну до закупка / 0,65 (вгору до …9), як і для звичайних товарів (кнопка в Telegram).
+    // Ступені кількості: лише попередження в звіті — їх правимо вручну.
+    {
+      const buyNow = new Map((productsData as Array<{ id: string; buyPrice?: number }>).map((p) => [p.id, Number(p.buyPrice)]));
+      for (const u of buyUpdates) buyNow.set(u.id, u.to);
+      for (const b of bundleCards) {
+        const buy = buyNow.get(b.id);
+        if (!buy || !(b.price > 0) || pendingIds.has(b.id)) continue;
+        if ((b.price - buy) / b.price >= MIN_MARGIN) continue;
+        const to = ceilTo9(buy / (1 - MIN_MARGIN));
+        newProposals.push({
+          product_id: b.id,
+          product_name: productNameById.get(b.id) ?? b.id,
+          supplier_name: "набір (сума компонентів)",
+          old_buy_price: b.buyPrice,
+          new_buy_price: buy,
+          old_site_price: b.price,
+          new_site_price: to,
+          old_old_price: b.oldPrice ?? null,
+          new_old_price: b.oldPrice && b.oldPrice > to ? b.oldPrice : ceilTo9(to * 1.1),
+          pct_change: Math.round((to / b.price - 1) * 1000) / 10,
+        });
+      }
+      type TierCard = { id: string; price: number; qtyPrices?: number[]; qtyNextUnit?: number };
+      for (const t of productsData as unknown as TierCard[]) {
+        if (!Array.isArray(t.qtyPrices) || t.qtyPrices.length < 2) continue;
+        const buy = buyNow.get(t.id);
+        if (!buy) continue;
+        const steps = t.qtyPrices.map((pr, i) => ({ qty: i + 1, price: pr }));
+        if (t.qtyNextUnit) steps.push({ qty: 1, price: t.qtyNextUnit });
+        const low = steps.filter((st) => (st.price - buy * st.qty) / st.price < MIN_MARGIN);
+        if (low.length) {
+          proposalLines.push(
+            `⚠️ *${productNameById.get(t.id) ?? t.id}*: знижка за кількість дає маржу нижче 35% (закупка ${formatUAH(buy)}): ` +
+              low.map((st) => `${st.qty === 1 && st.price === t.qtyNextUnit ? "кожна наступна" : `${st.qty} шт`} ${formatUAH(st.price)}`).join(", ") +
+              ` — перегляньте ступені (qtyPrices).`
+          );
+        }
+      }
+    }
+
     if (newProposals.length > 0) {
       const { data: inserted, error: insertError } = await supabase
         .from("price_proposals")
@@ -1482,7 +1549,9 @@ async function handleGet(req: NextRequest) {
             expected ? `&secret=${expected}` : ""
           }`;
           proposalLines.push(
-            String(p.supplier_name).endsWith("(РРЦ)")
+            String(p.supplier_name).startsWith("набір")
+              ? `📦 *${p.product_name}*: закупка компонентів зросла, маржа набору нижче 35% — підняти ціну ${formatUAH(Number(p.old_site_price))} → ${formatUAH(Number(p.new_site_price))}? ${proposalMarginNote(Number(p.new_site_price), Number(p.new_buy_price))} [Підтвердити](${approveUrl}) · [Пропустити](${rejectUrl})`
+              : String(p.supplier_name).endsWith("(РРЦ)")
               ? `🏷️ *${p.product_name}*: РРЦ ${String(p.supplier_name).replace(" (РРЦ)", "")} ${formatUAH(Number(p.new_site_price))}, у нас ${formatUAH(Number(p.old_site_price))} — привести до РРЦ? [Підтвердити](${approveUrl}) · [Пропустити](${rejectUrl})`
               : `💡 *${p.product_name}* у ${p.supplier_name} подорожчав на ${p.pct_change}% — підняти нашу ціну ${formatUAH(Number(p.old_site_price))} → ${formatUAH(Number(p.new_site_price))}? ${proposalMarginNote(Number(p.new_site_price), Number(p.new_buy_price))} [Підтвердити](${approveUrl}) · [Пропустити](${rejectUrl})`
           );

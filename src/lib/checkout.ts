@@ -36,8 +36,58 @@ export const COD_DEPOSIT_AMOUNT = 100; // 200 → 100 з 28.11.2026 (рішен�
 export const COD_DEPOSIT_MIN = 50;
 
 type MarginItem = { id?: string; price: number; quantity: number };
-type CatalogRow = { id: string; price?: number; buyPrice?: number; supplier?: string; sizes?: { slug: string; price?: number; buyPrice?: number }[] };
-const BUY_BY_ID = new Map((productsData as CatalogRow[]).map((p) => [p.id, p]));
+type CatalogRow = {
+  id: string;
+  price?: number;
+  buyPrice?: number;
+  supplier?: string;
+  sizes?: { slug: string; price?: number; buyPrice?: number }[];
+  qtyPrices?: number[];
+  qtyNextUnit?: number;
+};
+const BUY_BY_ID = new Map((productsData as unknown as CatalogRow[]).map((p) => [p.id, p]));
+
+// ==================== Знижка за кількість (05.12.2026, ТЗ Павла) ====================
+// У products.json: qtyPrices = ціна за 1, 2, 3 шт (напр. [299, 549, 799]),
+// qtyNextUnit = ціна кожної наступної штуки після останньої ступені (266).
+// Ступені діють, лише поки qtyPrices[0] дорівнює поточній ціні товару — якщо
+// ціну змінили (адмінка, автопідняття), а ступені ні, знижка вимикається, і
+// товар рахується за звичайною ціною (безпечніше, ніж продати дешевше).
+export function qtyTiers(productId: string | undefined): { prices: number[]; next: number } | null {
+  if (!productId || productId.includes("__")) return null;
+  const p = BUY_BY_ID.get(productId);
+  const t = p?.qtyPrices;
+  if (!p || !Array.isArray(t) || t.length < 2 || t[0] !== p.price || !(Number(p.qtyNextUnit) > 0)) return null;
+  return { prices: t, next: Number(p.qtyNextUnit) };
+}
+
+/** Сума рядка кошика за каталожними цінами (з урахуванням знижки за кількість). */
+export function lineTotal(item: MarginItem): number {
+  const tiers = qtyTiers(item.id);
+  if (!tiers || item.quantity <= 1) return item.price * item.quantity;
+  const n = tiers.prices.length;
+  if (item.quantity <= n) return tiers.prices[item.quantity - 1];
+  return tiers.prices[n - 1] + (item.quantity - n) * tiers.next;
+}
+
+/** Сума рядка при повній онлайн-оплаті (−5%). Звичайний рядок — знижка з ціни одиниці. */
+export function payLineTotal(item: MarginItem): number {
+  if (qtyTiers(item.id) && item.quantity > 1) return Math.round(lineTotal(item) * (1 - FULL_PAY_DISCOUNT));
+  return discountedUnitPrice(item.price) * item.quantity;
+}
+
+/**
+ * Рядки фіскального кошика mono / WayForPay для повної оплати: ціна × кількість
+ * має дорівнювати сумі рядка. Рядок зі знижкою за кількість — одна позиція
+ * «Назва × N шт» на суму всього рядка (ціна за штуку там не ціла).
+ */
+export function payBasketLines(items: (MarginItem & { name: string })[]): { name: string; qty: number; unitPrice: number; id?: string }[] {
+  return items.map((i) =>
+    qtyTiers(i.id) && i.quantity > 1
+      ? { id: i.id, name: `${i.name} × ${i.quantity} шт`, qty: 1, unitPrice: payLineTotal(i) }
+      : { id: i.id, name: i.name, qty: i.quantity, unitPrice: discountedUnitPrice(i.price) }
+  );
+}
 
 // ДОДАНО 14.11.2026 (рішення Павла): VIBER-SHOP не може переадресувати
 // накладений платіж на нашу картку після нашої передоплати їм — для товарів
@@ -67,7 +117,7 @@ export function orderMargin(items: MarginItem[]): number | null {
     if (!p) return null;
     const buy = sizeSlug ? p.sizes?.find((s) => s.slug === sizeSlug)?.buyPrice : p.buyPrice;
     if (typeof buy !== "number" || !(buy > 0)) return null;
-    margin += (it.price - buy) * it.quantity;
+    margin += lineTotal(it) - buy * it.quantity;
   }
   return margin;
 }
@@ -93,7 +143,7 @@ export function discountedUnitPrice(price: number): number {
 }
 
 export function goodsTotal(items: MarginItem[]): number {
-  return items.reduce((s, i) => s + i.price * i.quantity, 0);
+  return items.reduce((s, i) => s + lineTotal(i), 0);
 }
 
 /** Сума передоплати для "оплати при отриманні"; null — цей спосіб для кошика недоступний. */
@@ -138,7 +188,7 @@ export function getPaymentSplit(items: MarginItem[], mode: PayMode = "full"): Pa
       return { mode: "cod", goodsTotal: total, discount: 0, payTotal: total, onlineAmount: deposit, codRemainder: total - deposit, isDeposit: true };
     }
   }
-  const payTotal = items.reduce((s, i) => s + discountedUnitPrice(i.price) * i.quantity, 0);
+  const payTotal = items.reduce((s, i) => s + payLineTotal(i), 0);
   return { mode: "full", goodsTotal: total, discount: total - payTotal, payTotal, onlineAmount: payTotal, codRemainder: 0, isDeposit: false };
 }
 

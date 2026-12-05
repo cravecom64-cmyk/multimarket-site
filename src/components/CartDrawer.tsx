@@ -6,6 +6,7 @@ import { useCart } from "./CartProvider";
 import { useState } from "react";
 import { OrderModal } from "./OrderModal";
 import { codDeposit, getPaymentSplit } from "@/lib/checkout";
+import { lineTotal } from "@/lib/checkout";
 
 export function CartDrawer() {
   const {
@@ -112,7 +113,10 @@ export function CartDrawer() {
                             {item.name}
                           </div>
                           <div className="text-sm font-extrabold mt-0.5">
-                            {item.price * item.quantity}₴
+                            {lineTotal(item)}₴
+                            {lineTotal(item) < item.price * item.quantity && (
+                              <span className="ml-1.5 text-[10px] font-semibold text-gray-400 line-through">{item.price * item.quantity}₴</span>
+                            )}
                           </div>
                         </div>
                       </Link>
@@ -136,7 +140,10 @@ export function CartDrawer() {
                             {item.name}
                           </div>
                           <div className="text-sm font-extrabold mt-0.5">
-                            {item.price * item.quantity}₴
+                            {lineTotal(item)}₴
+                            {lineTotal(item) < item.price * item.quantity && (
+                              <span className="ml-1.5 text-[10px] font-semibold text-gray-400 line-through">{item.price * item.quantity}₴</span>
+                            )}
                           </div>
                         </div>
                       </div>

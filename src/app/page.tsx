@@ -11,6 +11,11 @@ import {
 } from "@/lib/products";
 import { usePopularityMap, rankProducts } from "@/lib/popularityClient";
 import { HomeHero } from "@/components/HomeHero";
+import { getVisibleBundles } from "@/lib/products";
+
+// 05.12.2026: «Готові набори на відключення від N ₴» — ціна з каталогу (найдешевший видимий набір)
+const setsMin = getVisibleBundles("blackout")[0]?.price;
+const setsFrom = setsMin ? setsMin.toLocaleString("uk-UA").replace(/[\s\u00A0\u202F]/g, "\u00A0") : null;
 import { IconTruck, IconCard, IconReturn, IconShieldCheck } from "@/components/LineIcons";
 
 const saleProducts = getHomepageSaleProducts();
@@ -108,14 +113,16 @@ export default function HomePage() {
           <div>
             <div className="hero-eyebrow">Сезон відключень</div>
             <h2 className="text-[17px] font-extrabold text-white mt-1.5 leading-tight tracking-tight">
-              Готуйся до блекауту заздалегідь
+              {setsFrom ? <>Готові набори на відключення від {setsFrom}{"\u00A0"}₴</> : "Готуйся до блекауту заздалегідь"}
             </h2>
             <p className="text-[12px] text-white/65 mt-1.5 leading-relaxed">
-              Павербанк + ліхтар – мінімальний набір на час відключень.
+              {setsFrom
+                ? "Лампи в патрон, повербанк і ліхтар – дешевше, ніж окремо, однією посилкою."
+                : "Павербанк + ліхтар – мінімальний набір на час відключень."}
             </p>
           </div>
-          <Link href="/category/blackout" className="hero-btn hero-btn-ghost flex-shrink-0">
-            Дивитись
+          <Link href={setsFrom ? "/category/blackout#nabory" : "/category/blackout"} className="hero-btn hero-btn-ghost flex-shrink-0">
+            {setsFrom ? "Обрати набір" : "Дивитись"}
           </Link>
         </div>
       </div>

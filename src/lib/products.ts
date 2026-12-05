@@ -88,6 +88,12 @@ export interface Product {
   replacements?: string[];
   replacementsTitle?: string;
   replacementsNote?: string; // дрібний текст під заголовком блоку заміни
+  // 05.12.2026: готовий набір — склад (id компонента + кількість). Закупка набору =
+  // сума закупок компонентів; набір ховається, якщо будь-якого компонента немає.
+  bundleItems?: { id: string; qty: number; label?: string }[];
+  // 05.12.2026: знижка за кількість — ціна за 1, 2, 3 шт і ціна кожної наступної
+  qtyPrices?: number[];
+  qtyNextUnit?: number;
   // Кольорові варіанти товару — якщо задано, на сторінці товару показуються
   // свотчі вибору кольору, що перемикають фото. hex — колір кружечка-свотча,
   // image — головне (hero) фото товару саме в цьому кольорі. images —
@@ -391,4 +397,37 @@ export function getHiddenReplacements(product: Product, limit = 4): { title: str
         .sort((a, b) => Math.abs(a.price - product.price) - Math.abs(b.price - product.price))
     : [];
   return { title: defaultTitle, items: out.slice(0, limit) };
+}
+
+
+// ==================== Готові набори (05.12.2026) ====================
+export function isBundle(p: Product): boolean {
+  return Array.isArray(p.bundleItems) && p.bundleItems.length > 0;
+}
+/** Склад набору: товар-компонент + кількість (лише ті, що є в каталозі). */
+export function getBundleComponents(p: Product): { product: Product; qty: number; label: string }[] {
+  return (p.bundleItems ?? [])
+    .map((b) => {
+      const product = products.find((x) => x.id === b.id);
+      return { product, qty: b.qty, label: b.label ?? product?.name ?? b.id };
+    })
+    .filter((x): x is { product: Product; qty: number; label: string } => !!x.product);
+}
+/** Сума цін компонентів окремо (за поточними цінами каталогу). */
+export function bundleSeparateTotal(p: Product): number {
+  return getBundleComponents(p).reduce((s, c) => s + c.product.price * c.qty, 0);
+}
+/** Видимі набори, у які входить товар. */
+export function getBundlesContaining(productId: string): Product[] {
+  return visibleProducts().filter((p) => isBundle(p) && p.bundleItems!.some((b) => b.id === productId));
+}
+export function getVisibleBundles(category?: string): Product[] {
+  return visibleProducts()
+    .filter((p) => isBundle(p) && (!category || p.category === category))
+    .sort((a, b) => a.price - b.price);
+}
+/** «Набір на відключення: Базовий» → «Набір «Базовий»». */
+export function bundleShortName(p: Product): string {
+  const m = p.name.match(/^Набір[^:]*:\s*(.+)$/);
+  return m ? `Набір «${m[1]}»` : p.name;
 }

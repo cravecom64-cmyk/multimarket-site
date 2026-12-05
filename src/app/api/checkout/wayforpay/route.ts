@@ -1,6 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 import { buildPurchaseFields } from "@/lib/wayforpay";
-import { discountedUnitPrice, findPriceMismatch, getPaymentSplit, PRICE_CHANGED_MESSAGE } from "@/lib/checkout";
+import { findPriceMismatch, getPaymentSplit, payBasketLines, PRICE_CHANGED_MESSAGE } from "@/lib/checkout";
 import { storedPayMode } from "@/lib/orderPayMode";
 
 const rateLimitMap = new Map<string, number[]>();
@@ -98,10 +98,10 @@ export async function POST(req: NextRequest) {
               count: 1,
             },
           ]
-        : body.items.map((i) => ({
-            name: i.name.slice(0, 128),
-            price: discountedUnitPrice(i.price), // повна оплата — ціна зі знижкою 5%
-            count: i.quantity,
+        : payBasketLines(body.items).map((l) => ({
+            name: l.name.slice(0, 128),
+            price: l.unitPrice, // повна оплата — ціна зі знижкою 5% (і за кількість)
+            count: l.qty,
           })),
       // Повертаємо НЕ напряму на /order/success (сторінку), а на проміжний
       // API-роут — WayForPay POST-ить сюди дані оплати, а звичайна Next.js

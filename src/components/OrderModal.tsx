@@ -11,6 +11,7 @@ import {
 } from "@/lib/ga4";
 import { trackCheckoutEvent, getAttribution, getClientIdentifiers } from "@/lib/analytics";
 import { COD_MIN_TOTAL, codDeposit, codUnavailableReason, getPaymentSplit, type PayMode } from "@/lib/checkout";
+import { lineTotal } from "@/lib/checkout";
 
 interface OrderModalProps {
   onClose: () => void;
@@ -570,7 +571,10 @@ export function OrderModal({ onClose }: OrderModalProps) {
                   </span>
                 )}
                 <span className="font-bold flex-shrink-0">
-                  {item.price * item.quantity}₴
+                  {lineTotal(item)}₴
+                            {lineTotal(item) < item.price * item.quantity && (
+                              <span className="ml-1.5 text-[10px] font-semibold text-gray-400 line-through">{item.price * item.quantity}₴</span>
+                            )}
                 </span>
               </div>
             );

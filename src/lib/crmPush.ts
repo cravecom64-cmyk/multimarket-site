@@ -37,7 +37,39 @@ type OrderRow = {
   crm_push_state: string | null;
   crm_push_attempts: number;
 };
-type ItemRow = { product_id: string | null; product_name_snap: string; qty: number; price_snap: number };
+type ItemRow = {
+  product_id: string | null;
+  product_name_snap: string;
+  qty: number;
+  price_snap: number;
+  components?: { product_id: string; name: string; qty: number; price: number | null }[] | null;
+};
+
+type CrmProduct = { id?: string; name: string; costPerItem: number; amount: number; sku?: string };
+
+// 05.12.2026: готовий набір іде в CRM списком компонентів. Ціну набору ділимо між
+// компонентами пропорційно їхнім цінам окремо (цілими гривнями); остачу бере
+// компонент, якого в наборі 1 шт, — тож сума рядків у CRM = сумі набору до гривні.
+function expandItem(i: ItemRow): CrmProduct[] {
+  const comps = Array.isArray(i.components) ? i.components : [];
+  if (!comps.length || i.qty <= 0) {
+    return [{ id: i.product_id ?? undefined, name: i.product_name_snap, costPerItem: Number(i.price_snap), amount: i.qty, sku: i.product_id ?? undefined }];
+  }
+  const setPrice = Number(i.price_snap);
+  const per = comps.map((c) => ({ ...c, perSet: Math.max(1, Math.round(c.qty / i.qty)) }));
+  const sep = per.reduce((s, c) => s + (Number(c.price) || 0) * c.perSet, 0) || 1;
+  const absorber = per.findIndex((c) => c.perSet === 1) >= 0 ? per.findIndex((c) => c.perSet === 1) : per.length - 1;
+  const unit = per.map((c) => Math.round(((Number(c.price) || 0) * setPrice) / sep));
+  const others = per.reduce((s, c, k) => (k === absorber ? s : s + unit[k] * c.perSet), 0);
+  unit[absorber] = Math.round(((setPrice - others) / per[absorber].perSet) * 100) / 100;
+  return per.map((c, k) => ({
+    id: c.product_id,
+    name: `${c.name} (${i.product_name_snap})`,
+    costPerItem: unit[k],
+    amount: c.perSet * i.qty,
+    sku: c.product_id,
+  }));
+}
 
 export function supabaseService(): SupabaseClient | null {
   const url = process.env.NEXT_PUBLIC_SUPABASE_URL;
@@ -109,13 +141,7 @@ async function sendToSalesDrive(o: OrderRow, items: ItemRow[], paid: boolean): P
         fName: nameParts[0] || o.customer_name,
         lName: nameParts.slice(1).join(" ") || undefined,
         novaposhta: { ServiceType: "Warehouse", payer: "recipient", city: o.city, WarehouseNumber: o.np_warehouse },
-        products: items.map((i) => ({
-          id: i.product_id ?? undefined,
-          name: i.product_name_snap,
-          costPerItem: Number(i.price_snap),
-          amount: i.qty,
-          sku: i.product_id ?? undefined,
-        })),
+        products: items.flatMap(expandItem),
         payment_method: plan.paymentLabel,
         shipping_method: "Нова Пошта",
         comment,
@@ -186,7 +212,7 @@ export async function pushOrderToCrm(
 
   const { data: items } = await db
     .from("order_items")
-    .select("product_id, product_name_snap, qty, price_snap")
+    .select("product_id, product_name_snap, qty, price_snap, components")
     .eq("order_id", o.id);
   const r = await sendToSalesDrive(o, (items ?? []) as ItemRow[], mode === "paid");
 

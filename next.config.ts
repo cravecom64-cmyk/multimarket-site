@@ -56,14 +56,17 @@ const nextConfig: NextConfig = {
     // більше НЕ підміняється на raw HTML — рендериться звичайним App Router
     // роутом /product/[slug] (LandingProduct для blender, стандартний шаблон
     // для ventilyator), щоб мати спільну шапку/нав/кошик як і решта карток сайту.
-    redirects: async () => loadRedirects(),
+    // 05.12.2026: лендинг вентилятора прибрано (h03, h10, h12 приховані, замовлення
+    // з нього не проходило) — 301 на категорію «Дім». Папку img/ лишаємо: її фото
+    // використовує прихована картка h03.
+    redirects: async () => [
+      { source: "/landing/ventilyator", destination: "/category/home", permanent: true },
+      { source: "/landing/ventilyator/index.html", destination: "/category/home", permanent: true },
+      ...loadRedirects(),
+    ],
     rewrites: async () => ({
           beforeFiles: [
             { source: "/landing/blender", destination: "/landing/blender/index.html" },
-            {
-                      source: "/landing/ventilyator",
-                      destination: "/landing/ventilyator/index.html",
-            },
                 ],
     }),
     headers: async () => [

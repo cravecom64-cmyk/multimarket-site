@@ -79,6 +79,56 @@ function escapeXml(value: string): string {
     .replace(/'/g, "&apos;");
 }
 
+// ==================== Повніший опис і атрибути для Merchant Center (06.12.2026) ====================
+// Merchant Center просив «додати в опис деталі, які шукають покупці» (колір тощо),
+// а Gemini / AI-режим Google і асистент у Chrome відповідають саме з атрибутів фіда.
+// Опис = короткий опис + повний опис + склад набору + характеристики (без цін і
+// розмітки). Колір — доступні кольори (до 3). Характеристики — ще й окремо в
+// g:product_detail. Ціни, назви й доступність не змінюються.
+type FeedProduct = ReturnType<typeof getAllProducts>[number] & {
+  colors?: { name: string; soldOut?: boolean }[];
+  specs?: Record<string, string>;
+  bundleItems?: { id: string; qty: number; label: string }[];
+};
+const plain = (t: unknown) =>
+  String(t ?? "")
+    .replace(/\[([^\]]+)\]\([^)]+\)/g, "$1")
+    .replace(/\*\*/g, "")
+    .replace(/\s+/g, " ")
+    .trim();
+function feedDescription(p: FeedProduct): string {
+  const parts: string[] = [];
+  const short = plain(p.shortDesc);
+  const full = plain(p.description);
+  if (short) parts.push(/[.!?…]$/.test(short) ? short : short + ".");
+  if (full && full !== short) parts.push(full);
+  if (p.bundleItems?.length) {
+    parts.push("Склад набору: " + p.bundleItems.map((b) => `${plain(b.label)}${b.qty > 1 ? ` × ${b.qty}` : ""}`).join("; ") + ".");
+  }
+  const specs = Object.entries(p.specs ?? {}).filter(([k, v]) => plain(k) && plain(v));
+  if (specs.length) parts.push("Характеристики: " + specs.map(([k, v]) => `${plain(k)}: ${plain(v)}`).join("; ") + ".");
+  const text = parts.join(" ");
+  return text.length > 4900 ? text.slice(0, 4897).replace(/\s+\S*$/, "") + "…" : text;
+}
+function feedColor(p: FeedProduct): string | null {
+  const names = [...new Set((p.colors ?? []).filter((c) => !c.soldOut).map((c) => plain(c.name)).filter(Boolean))];
+  return names.length ? names.slice(0, 3).join("/") : null;
+}
+function feedDetails(p: FeedProduct): string {
+  return Object.entries(p.specs ?? {})
+    .filter(([k, v]) => plain(k) && plain(v))
+    .slice(0, 30)
+    .map(
+      ([k, v]) => `
+      <g:product_detail>
+        <g:section_name>Характеристики</g:section_name>
+        <g:attribute_name>${escapeXml(plain(k).slice(0, 140))}</g:attribute_name>
+        <g:attribute_value>${escapeXml(plain(v).slice(0, 1000))}</g:attribute_value>
+      </g:product_detail>`,
+    )
+    .join("");
+}
+
 export async function GET() {
   const products = getAllProducts().filter((p) => !!p.image);
 
@@ -117,7 +167,7 @@ export async function GET() {
     <item>
       <g:id>${p.id}</g:id>
       <title>${escapeXml(p.name)}</title>
-      <description>${escapeXml(p.shortDesc || p.description)}</description>
+      <description>${escapeXml(feedDescription(p as FeedProduct) || p.shortDesc || p.description)}</description>
       <link>${link}</link>
       <g:image_link>${image}</g:image_link>
       <g:availability>${availability}</g:availability>
@@ -125,7 +175,7 @@ export async function GET() {
       <g:condition>new</g:condition>${p.bundleItems?.length ? "\n      <g:is_bundle>yes</g:is_bundle>" : ""}
       <g:identifier_exists>no</g:identifier_exists>
       <g:google_product_category>${gpc}</g:google_product_category>
-      <g:product_type>${escapeXml(p.categoryName)}</g:product_type>
+      <g:product_type>${escapeXml(p.bundleItems?.length ? `${p.categoryName} > Набори` : p.categoryName)}</g:product_type>${feedColor(p as FeedProduct) ? `\n      <g:color>${escapeXml(feedColor(p as FeedProduct)!)}</g:color>` : ""}${feedDetails(p as FeedProduct)}
       <g:fb_product_category>${escapeXml(fbCategory)}</g:fb_product_category>
 ${weightTag}${shippingBlock}    </item>`;
     })

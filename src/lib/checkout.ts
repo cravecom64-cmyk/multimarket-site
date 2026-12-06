@@ -135,6 +135,12 @@ export function orderMargin(items: MarginItem[]): number | null {
 // фіскальний кошик mono/WayForPay (ціна × кількість) збігався з сумою оплати
 // до копійки. Маржа кожного видимого товару більша за 5% ціни (перевірено 28.11).
 export const FULL_PAY_DISCOUNT = 0.05;
+
+// 06.12.2026 (Павел): поріг безкоштовної доставки рахується від суми товарів ДО
+// знижки −5% за онлайн-оплату — однаково на картці, в кошику, в оформленні,
+// у Telegram-сповіщенні та в CRM. Набір «Будинок» 2099 ₴ (1994 ₴ після −5%) — безкоштовно.
+export const FREE_SHIPPING_FROM = 2000;
+export const qualifiesFreeShipping = (goodsTotalBeforeDiscount: number) => goodsTotalBeforeDiscount >= FREE_SHIPPING_FROM;
 export const FULL_PAY_DISCOUNT_LABEL = "-5%";
 export type PayMode = "full" | "cod";
 

@@ -6,7 +6,7 @@ import { useCart } from "./CartProvider";
 import { useState } from "react";
 import { OrderModal } from "./OrderModal";
 import { codDeposit, getPaymentSplit } from "@/lib/checkout";
-import { lineTotal } from "@/lib/checkout";
+import { lineTotal, qualifiesFreeShipping, FREE_SHIPPING_FROM } from "@/lib/checkout";
 
 export function CartDrawer() {
   const {
@@ -20,7 +20,7 @@ export function CartDrawer() {
   } = useCart();
   const [showOrder, setShowOrder] = useState(false);
 
-  const FREE_SHIPPING = 2000;
+  const FREE_SHIPPING = FREE_SHIPPING_FROM; // від суми ДО знижки −5% (totalPrice)
   const remaining = Math.max(0, FREE_SHIPPING - totalPrice);
 
   // ДОДАНО 24.11.2026 (запит Павла, гіпотеза #2 контекстолога): та сама умова

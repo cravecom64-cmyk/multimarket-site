@@ -11,7 +11,7 @@ import {
 } from "@/lib/ga4";
 import { trackCheckoutEvent, getAttribution, getClientIdentifiers } from "@/lib/analytics";
 import { COD_MIN_TOTAL, codDeposit, codUnavailableReason, getPaymentSplit, type PayMode } from "@/lib/checkout";
-import { lineTotal } from "@/lib/checkout";
+import { lineTotal, qualifiesFreeShipping, FREE_SHIPPING_FROM } from "@/lib/checkout";
 
 interface OrderModalProps {
   onClose: () => void;
@@ -596,7 +596,7 @@ export function OrderModal({ onClose }: OrderModalProps) {
             </span>
           </div>
           <div className="text-[10px] text-gray-400 mt-1">
-            {totalPrice >= 2000
+            {qualifiesFreeShipping(totalPrice) /* сума товарів ДО знижки −5% */
               ? "✅ Безкоштовна доставка"
               : `📦 Доставка НП від 90₴`}
           </div>

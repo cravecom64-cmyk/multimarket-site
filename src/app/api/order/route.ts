@@ -1,7 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import { createClient } from "@supabase/supabase-js";
 import productsData from "@/data/products.json";
-import { findPriceMismatch, getPaymentSplit, lineTotal, PRICE_CHANGED_MESSAGE, type PaymentSplit } from "@/lib/checkout";
+import { findPriceMismatch, getPaymentSplit, lineTotal, PRICE_CHANGED_MESSAGE, qualifiesFreeShipping, type PaymentSplit } from "@/lib/checkout";
 import { payLinkUrl } from "@/lib/payLink";
 import { variantLabel } from "@/lib/products";
 
@@ -577,7 +577,7 @@ ${confirmCallLine}
 ${itemsText}
 
 💰 *Сума: ${split.payTotal}₴*${split.discount ? ` (товари ${calculatedTotal}₴)` : ""}
-${calculatedTotal >= 2000 ? "✅ Безкоштовна доставка" : "📦 Доставка НП ~60\\-80₴"}
+${qualifiesFreeShipping(calculatedTotal) ? "✅ Безкоштовна доставка" : "📦 Доставка НП ~60\\-80₴"}
 ${paymentLine}${payLinkLine}
 
 🌐 IP: ${ip}

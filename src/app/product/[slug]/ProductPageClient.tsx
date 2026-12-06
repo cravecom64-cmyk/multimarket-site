@@ -27,7 +27,7 @@ import {
   getBundlesContaining,
   bundleShortName,
 } from "@/lib/products";
-import { codDeposit, lineTotal, qtyTiers } from "@/lib/checkout";
+import { codDeposit, lineTotal, qtyTiers, FREE_SHIPPING_FROM } from "@/lib/checkout";
 
 export function ProductPageClient() {
   const params = useParams();
@@ -198,7 +198,7 @@ export function ProductPageClient() {
     ? Math.round(((effectiveOldPrice - effectivePrice) / effectiveOldPrice) * 100)
     : 0;
   const savings = effectiveOldPrice ? effectiveOldPrice - effectivePrice : 0;
-  const FREE_SHIPPING = 2000;
+  const FREE_SHIPPING = FREE_SHIPPING_FROM; // від суми ДО знижки −5%
   const remaining = Math.max(0, FREE_SHIPPING - lineNow);
   const hasColors = product.colors && product.colors.length > 0;
   const activeImage = hasColors ? product.colors![selectedColor].image : product.image;

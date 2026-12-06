@@ -1,4 +1,5 @@
 import { createClient, type SupabaseClient } from "@supabase/supabase-js";
+import { qualifiesFreeShipping, FREE_SHIPPING_FROM } from "@/lib/checkout";
 import { payLinkUrl } from "@/lib/payLink";
 
 // ==================== Передача замовлень у CRM (SalesDrive, КЦ SalesWave) ====================
@@ -129,7 +130,12 @@ async function sendToSalesDrive(o: OrderRow, items: ItemRow[], paid: boolean): P
     o.confirm_call === false
       ? "📩 Клієнт просить НЕ дзвонити — писати повідомленням/SMS"
       : "☎️ Клієнт очікує дзвінок для підтвердження";
-  const comment = [`[СТАТУС: ${plan.status}]`, plan.note, callTag, o.order_comment].filter(Boolean).join(" | ");
+  // 06.12.2026: безкоштовна доставка — від суми товарів ДО знижки −5% (як на сайті)
+  const goodsBeforeDiscount = Number(o.total_amount ?? 0) + Number(o.discount_amount ?? 0);
+  const freeShipTag = qualifiesFreeShipping(goodsBeforeDiscount)
+    ? `🚚 Безкоштовна доставка для клієнта (товари ${goodsBeforeDiscount} ₴ до знижки, поріг ${FREE_SHIPPING_FROM} ₴)`
+    : null;
+  const comment = [`[СТАТУС: ${plan.status}]`, plan.note, callTag, freeShipTag, o.order_comment].filter(Boolean).join(" | ");
 
   try {
     const res = await fetch("https://saleswave.salesdrive.me/handler/", {

@@ -132,8 +132,10 @@ async function sendToSalesDrive(o: OrderRow, items: ItemRow[], paid: boolean): P
       : "☎️ Клієнт очікує дзвінок для підтвердження";
   // 06.12.2026: безкоштовна доставка — від суми товарів ДО знижки −5% (як на сайті)
   const goodsBeforeDiscount = Number(o.total_amount ?? 0) + Number(o.discount_amount ?? 0);
-  const freeShipTag = qualifiesFreeShipping(goodsBeforeDiscount)
-    ? `🚚 Безкоштовна доставка для клієнта (товари ${goodsBeforeDiscount} ₴ до знижки, поріг ${FREE_SHIPPING_FROM} ₴)`
+  // 06.12.2026 (Павел): від порогу доставку оплачуємо МИ — платник у SalesDrive = відправник.
+  const freeShip = qualifiesFreeShipping(goodsBeforeDiscount);
+  const freeShipTag = freeShip
+    ? `🚚 Доставку оплачуємо МИ (платник – відправник). Клієнт за доставку не платить (товари ${goodsBeforeDiscount} ₴ до знижки, поріг ${FREE_SHIPPING_FROM} ₴)`
     : null;
   const comment = [`[СТАТУС: ${plan.status}]`, plan.note, callTag, freeShipTag, o.order_comment].filter(Boolean).join(" | ");
 
@@ -146,7 +148,7 @@ async function sendToSalesDrive(o: OrderRow, items: ItemRow[], paid: boolean): P
         phone: o.customer_phone,
         fName: nameParts[0] || o.customer_name,
         lName: nameParts.slice(1).join(" ") || undefined,
-        novaposhta: { ServiceType: "Warehouse", payer: "recipient", city: o.city, WarehouseNumber: o.np_warehouse },
+        novaposhta: { ServiceType: "Warehouse", payer: freeShip ? "sender" : "recipient", city: o.city, WarehouseNumber: o.np_warehouse },
         products: items.flatMap(expandItem),
         payment_method: plan.paymentLabel,
         shipping_method: "Нова Пошта",

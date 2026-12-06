@@ -577,7 +577,7 @@ ${confirmCallLine}
 ${itemsText}
 
 💰 *Сума: ${split.payTotal}₴*${split.discount ? ` (товари ${calculatedTotal}₴)` : ""}
-${qualifiesFreeShipping(calculatedTotal) ? "✅ Безкоштовна доставка" : "📦 Доставка НП ~60\\-80₴"}
+${qualifiesFreeShipping(calculatedTotal) ? "🚚 Доставку оплачуємо МИ (платник – відправник). Клієнт за доставку не платить" : "📦 Доставка НП ~60\\-80₴"}
 ${paymentLine}${payLinkLine}
 
 🌐 IP: ${ip}

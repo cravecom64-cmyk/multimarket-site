@@ -974,7 +974,7 @@ export function ProductPageClient() {
                     : "bg-gray-200 text-gray-400 cursor-not-allowed"
                 }`}
               >
-                {inStock ? `🎁 Взяти все разом — ${bundleTotal}₴` : "Немає в наявності"}
+                {inStock ? `🎁 Взяти все разом – ${bundleTotal}₴` : "Немає в наявності"}
               </button>
             </div>
           </div>

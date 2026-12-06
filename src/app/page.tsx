@@ -8,6 +8,7 @@ import {
   getHomepageSaleProducts,
   getAllProducts,
   categories,
+  type Product,
 } from "@/lib/products";
 import { usePopularityMap, rankProducts } from "@/lib/popularityClient";
 import { HomeHero } from "@/components/HomeHero";
@@ -18,7 +19,23 @@ const setsMin = getVisibleBundles("blackout")[0]?.price;
 const setsFrom = setsMin ? setsMin.toLocaleString("uk-UA").replace(/[\s\u00A0\u202F]/g, "\u00A0") : null;
 import { IconTruck, IconCard, IconReturn, IconShieldCheck } from "@/components/LineIcons";
 
-const saleProducts = getHomepageSaleProducts();
+// 06.12.2026 (Павел): ці гірлянди не показуємо в блоках головної (у каталозі лишаються),
+// а на їхні місця ставимо набори і бестселер Роса-нитку 50 м (3 з 4 оплачених у листопаді).
+const HOME_EXCLUDE = new Set(["ny24", "ny34", "ny10"]); // Кінський хвіст 640 LED, штора 3×3 192 LED, штора Роса 200 LED 3×2
+const HOME_PINS = ["bk56", "bk55", "ny21"]; // набір «Квартира», набір «Базовий», Роса-нитка 50 м 500 LED
+
+const homePins = (): Product[] =>
+  HOME_PINS.map((id) => getAllProducts().find((p) => p.id === id)).filter((p): p is Product => !!p);
+
+/** Прибирає виключені гірлянди; у «Акціях» закріплені товари стають першими (решта – у тому ж порядку). */
+function withHomePins(list: Product[], pinFirst: boolean): Product[] {
+  const pins = homePins();
+  const pinIds = new Set(pins.map((p) => p.id));
+  const rest = list.filter((p) => !HOME_EXCLUDE.has(p.id) && (!pinFirst || !pinIds.has(p.id)));
+  return pinFirst ? [...pins, ...rest] : rest;
+}
+
+const saleProducts = withHomePins(getHomepageSaleProducts(), true);
 
 // Реальні відгуки, скопійовані з products.json (той самий текст, що й на
 // сторінках товарів) — щоб на головній не було фейкових відгуків під
@@ -38,7 +55,9 @@ export default function HomePage() {
   // (product_events у Supabase), з фолбеком на orderCount, поки даних
   // немає. Див. lib/popularityClient.ts.
   const popularityMap = usePopularityMap();
-  const topProducts = rankProducts(getAllProducts(), popularityMap).slice(0, 4);
+  const ranked = rankProducts(getAllProducts(), popularityMap);
+  // виключені гірлянди не потрапляють і в «Найпопулярніше» – місце добирається наступним з рейтингу
+  const topProducts = withHomePins(ranked, false).slice(0, 4);
 
   return (
     <>

@@ -27,7 +27,7 @@ import {
   getBundlesContaining,
   bundleShortName,
 } from "@/lib/products";
-import { codDeposit, lineTotal, qtyTiers, FREE_SHIPPING_FROM } from "@/lib/checkout";
+import { codDeposit, lineTotal, payLineTotal, qtyTiers, FREE_SHIPPING_FROM } from "@/lib/checkout";
 
 export function ProductPageClient() {
   const params = useParams();
@@ -181,6 +181,8 @@ export function ProductPageClient() {
   const buyQty = tiers ? tierQty : 1;
   const lineNow = tiers ? lineTotal({ id: product.id, price: effectivePrice, quantity: buyQty }) : effectivePrice;
   const lineOld = effectiveOldPrice ? effectiveOldPrice * buyQty : null;
+  // 06.12.2026 (Павел): замість «−5%» — підсумкова сума при повній оплаті (як у чекауті)
+  const fullPayNow = payLineTotal({ id: product.id, price: effectivePrice, quantity: buyQty });
   const setsWithThis = isSet ? [] : getBundlesContaining(product.id);
 
   // ДОДАНО 24.11.2026 (запит Павла, гіпотеза #2 контекстолога): прозорість
@@ -686,8 +688,8 @@ export function ProductPageClient() {
         </div>
         <div className="text-[10px] text-gray-400 mt-1">
           {cardCodDeposit !== null
-            ? `⚡ −5% при повній оплаті онлайн · або оплата при отриманні з передоплатою ${cardCodDeposit}₴`
-            : "⚡ −5% при повній оплаті онлайн"}
+            ? `${fullPayNow} ₴ при повній оплаті онлайн · або оплата при отриманні з передоплатою ${cardCodDeposit}₴`
+            : `${fullPayNow} ₴ при повній оплаті онлайн`}
         </div>
       </div>
 

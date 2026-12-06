@@ -217,7 +217,7 @@ export function CartDrawer() {
                   <span className="text-xl font-extrabold">{totalPrice}₴</span>
                 </div>
                 <div className="text-[10px] text-gray-400 mb-2 -mt-1">
-                  {`⚡ ${fullSplit.payTotal}₴ при повній оплаті онлайн (−5%)`}
+                  {`${fullSplit.payTotal} ₴ при повній оплаті онлайн`}
                   {cartCodDeposit !== null
                     ? ` · або оплата при отриманні з передоплатою ${cartCodDeposit}₴`
                     : ""}

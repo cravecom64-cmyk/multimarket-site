@@ -321,7 +321,15 @@ export function ProductPageClient() {
     "@type": "Product",
     name: product.name,
     image: product.image ? `https://www.multi-market.com.ua${product.image}` : undefined,
-    description: product.shortDesc,
+    // Короткий + повний опис: ІІ-пошук (Gemini, ChatGPT, Copilot) цитує саме
+    // цей текст, а короткий опис набору («Для квартири на 1-2 кімнати») сам
+    // по собі нічого не пояснює (06.12.2026).
+    description: [product.shortDesc, product.description]
+      .map((t) => String(t ?? "").trim())
+      .filter(Boolean)
+      .filter((t, i, arr) => arr.indexOf(t) === i)
+      .join(". ")
+      .replace(/([.!?…])\. /g, "$1 "),
     sku: `MM-${product.id.toUpperCase()}`,
     // No brand: "Multimarket" is the store, not the manufacturer (Google
     // misrepresentation policy). Add a real brand only when known.
@@ -429,6 +437,27 @@ export function ProductPageClient() {
         // eslint-disable-next-line react/no-danger
         dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }}
       />
+      {isBundle(product) && (
+        // Склад набору для пошуку й ІІ-асистентів: що саме входить і скільки (06.12.2026)
+        <script
+          type="application/ld+json"
+          // eslint-disable-next-line react/no-danger
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify({
+              "@context": "https://schema.org",
+              "@type": "ItemList",
+              name: `Склад набору: ${product.name}`,
+              numberOfItems: getBundleComponents(product).length,
+              itemListElement: getBundleComponents(product).map((c, i) => ({
+                "@type": "ListItem",
+                position: i + 1,
+                name: c.qty > 1 ? `${c.label} × ${c.qty}` : c.label,
+                url: `https://www.multi-market.com.ua/product/${c.product.slug}`,
+              })),
+            }),
+          }}
+        />
+      )}
       {faqJsonLd && (
         <script
           type="application/ld+json"

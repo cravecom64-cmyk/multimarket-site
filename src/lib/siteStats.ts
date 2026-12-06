@@ -97,3 +97,19 @@ export function pctDelta(cur: number, prev: number): string {
 export function funnelLine(s: SiteSummary): string {
   return `${s.sessions} відвідувачів → ${s.addedToCart} у кошик → ${s.beganCheckout} оформлення → ${s.orders} замовл.`;
 }
+
+// ДОДАНО 06.12.2026: живі сесії за джерелом першого перегляду (SQL analytics_sources:
+// без 404-сміття, боти відсіяні на запису, внутрішні ?internal=1 не пишуться взагалі).
+export type SourceStat = { source: "chatgpt" | "google_organic" | "google_ads" | "direct" | "other"; sessions: number };
+export const SOURCE_LABELS: Record<SourceStat["source"], string> = {
+  chatgpt: "ChatGPT",
+  google_organic: "Google пошук",
+  google_ads: "Google реклама",
+  direct: "прямі",
+  other: "інші",
+};
+export async function getSiteSources(supabase: SupabaseClient, from: string, to: string): Promise<SourceStat[]> {
+  const { data, error } = await supabase.rpc("analytics_sources", { p_from: from, p_to: to });
+  if (error) throw error;
+  return ((data ?? []) as Record<string, unknown>[]).map((r) => ({ source: String(r.source) as SourceStat["source"], sessions: num(r.sessions) }));
+}

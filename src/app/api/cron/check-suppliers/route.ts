@@ -1,7 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import { createClient } from "@supabase/supabase-js";
 import { variantLabel } from "@/lib/products";
-import { getSiteSummary, getTopProducts, kyivToday, addDays, fmtDay, formatUAH as fmtUAHStat, pctDelta, CLEAN_DATA_FROM } from "@/lib/siteStats";
+import { getSiteSummary, getTopProducts, kyivToday, addDays, fmtDay, formatUAH as fmtUAHStat, pctDelta, CLEAN_DATA_FROM, getSiteSources, SOURCE_LABELS, type SourceStat } from "@/lib/siteStats";
 import * as cheerio from "cheerio";
 import productsData from "@/data/products.json";
 import { discountedUnitPrice, FULL_PAY_DISCOUNT } from "@/lib/checkout";
@@ -741,17 +741,27 @@ const mdSafe = (s: string) => s.replace(/[*_`\[\]]/g, "");
 async function buildDailySiteLines(supabase: NonNullable<ReturnType<typeof supabaseServer>>): Promise<string[]> {
   const yesterday = addDays(kyivToday(), -1);
   const dayBefore = addDays(yesterday, -1);
-  const [y, p, top] = await Promise.all([
+  const [y, p, top, src] = await Promise.all([
     getSiteSummary(supabase, yesterday, yesterday),
     getSiteSummary(supabase, dayBefore, dayBefore),
     getTopProducts(supabase, yesterday, yesterday, 3),
+    getSiteSources(supabase, yesterday, yesterday).catch(() => [] as SourceStat[]),
   ]);
   const cmp = dayBefore >= CLEAN_DATA_FROM;
   const d = (cur: number, prev: number) => (cmp ? ` (${pctDelta(cur, prev) || "без змін"}, позавчора ${prev})` : "");
 
   const lines = [
     `☀️ *Сайт учора, ${fmtDay(yesterday)}*`,
-    `👀 Відвідувачів: *${y.sessions}*${d(y.sessions, p.sessions)}`,
+    `👀 Живих відвідувачів: *${y.sessions}*${d(y.sessions, p.sessions)} (без 404-сміття, ботів і своїх)`,
+    ...(src.length
+      ? [
+          `   ${(["chatgpt", "google_organic", "google_ads", "direct", "other"] as const)
+            .map((k) => ({ k, n: src.find((s) => s.source === k)?.sessions ?? 0 }))
+            .filter((x) => x.n > 0 || x.k === "chatgpt" || x.k === "google_organic" || x.k === "direct")
+            .map((x) => `${SOURCE_LABELS[x.k]} ${x.n}`)
+            .join(" · ")}`,
+        ]
+      : []),
     `🛒 Додали в кошик: *${y.addedToCart}*${d(y.addedToCart, p.addedToCart)} · почали оформлення: ${y.beganCheckout}`,
     `✅ Замовлень: *${y.orders}*${y.orders ? ` на ${fmtUAHStat(y.revenue)}` : ""}${d(y.orders, p.orders)}`,
   ];

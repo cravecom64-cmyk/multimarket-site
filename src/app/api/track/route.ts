@@ -1,4 +1,5 @@
 import { NextRequest, NextResponse } from "next/server";
+import { isKnownSitePath } from "@/lib/sitePaths";
 import { createClient } from "@supabase/supabase-js";
 
 // ==================== КОМАНДНИЙ ЦЕНТР (Supabase) ====================
@@ -96,6 +97,12 @@ export async function POST(req: NextRequest) {
 
     if (!body.eventType || !ALLOWED_EVENTS.has(body.eventType)) {
       return NextResponse.json({ error: "Invalid event type" }, { status: 400 });
+    }
+
+    // 06.12.2026: перегляди сторінок, яких на сайті немає (404 — старі адреси
+    // попереднього власника домену, роботи), в аналітику не пишемо.
+    if (body.eventType === "page_view" && (!body.path || !isKnownSitePath(body.path))) {
+      return NextResponse.json({ success: true, tracked: false, reason: "unknown_path" });
     }
 
     const supabase = supabaseServer();

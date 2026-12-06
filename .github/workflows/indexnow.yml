@@ -1,0 +1,29 @@
+name: IndexNow — змінені сторінки
+
+# Після кожного пушу в main, що змінює каталог, гайди чи статті, надсилає
+# адреси змінених сторінок в IndexNow (Bing/Copilot → ChatGPT). Сайт не змінює.
+on:
+  push:
+    branches: [main]
+    paths:
+      - "src/data/products.json"
+      - "src/data/category-guides.json"
+      - "src/data/articles.json"
+
+concurrency:
+  group: indexnow
+  cancel-in-progress: false
+
+jobs:
+  indexnow:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 50
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Надіслати змінені сторінки
+        run: node scripts/indexnow-changed.mjs "${{ github.event.before }}" "${{ github.sha }}"

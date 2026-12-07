@@ -6857,7 +6857,8 @@
           "/products/ny21/zhovtyy-zelenyy-1-308e.jpg",
           "/products/ny21/zhovtyy-zelenyy-2-308e.jpg",
           "/products/ny21/zhovtyy-zelenyy-3-308e.jpg"
-        ]
+        ],
+        "soldOut": true
       },
       {
         "name": "Синій",

@@ -38,6 +38,9 @@ export function Footer() {
               <Link href="/about" className="block hover:text-white transition-colors">
                 Про нас
               </Link>
+              <Link href="/contacts" className="block hover:text-white transition-colors">
+                Контакти
+              </Link>
               <Link href="/faq" className="block hover:text-white transition-colors">
                 FAQ
               </Link>
@@ -47,13 +50,12 @@ export function Footer() {
             </div>
           </div>
         </div>
-        <div className="flex gap-4 mb-4 text-xs">
-          <a href="https://tiktok.com/@multimarket_ua" target="_blank" rel="noopener noreferrer" className="hover:text-white">
-            ♪ TikTok
+        <div className="flex flex-wrap gap-x-4 gap-y-2 mb-4 text-xs">
+          <a href="https://t.me/multimarket_support" target="_blank" rel="noopener noreferrer" className="hover:text-white">
+            ✈️ Telegram @multimarket_support
           </a>
-          <a href="https://instagram.com/multimarket_ua" target="_blank" rel="noopener noreferrer" className="hover:text-white">
-            📸 Instagram
-          </a>
+          {/* 08.12.2026 (Павел): TikTok @multimarket_ua і Instagram @multimarket_ua приховані,
+              поки акаунти не ведемо – повернути, коли запустимо. */}
         </div>
         <div className="border-t border-gray-700 pt-3 text-[9px] text-gray-600 flex flex-wrap gap-x-3 gap-y-1">
           <span>© 2026 Multimarket · Всі права захищені</span>

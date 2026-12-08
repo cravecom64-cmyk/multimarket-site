@@ -11,6 +11,7 @@ const STATIC_PAGES = new Set([
   "/",
   "/catalog",
   "/about",
+  "/contacts",
   "/delivery",
   "/faq",
   "/privacy",

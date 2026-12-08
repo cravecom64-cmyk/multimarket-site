@@ -147,10 +147,6 @@ export default function TermsPage() {
           </p>
         </div>
 
-        <p className="text-[11px] text-gray-400 border-t border-gray-100 pt-4">
-          Рекомендуємо перевірку цього документа юристом перед офіційним
-          запуском продажів.
-        </p>
       </div>
 
       <Footer />

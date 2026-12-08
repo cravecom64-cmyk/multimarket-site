@@ -4457,7 +4457,8 @@
           "/products/bk50/bilyy-5-3120.jpg",
           "/products/bk50/bilyy-6-3120.jpg",
           "/products/bk50/bilyy-7-3120.jpg"
-        ]
+        ],
+        "soldOut": true
       },
       {
         "name": "Чорний",
@@ -6840,7 +6841,8 @@
           "/products/ny21/bilyy-zelenyy-1-308e.jpg",
           "/products/ny21/bilyy-zelenyy-2-308e.jpg",
           "/products/ny21/bilyy-zelenyy-3-308e.jpg"
-        ]
+        ],
+        "soldOut": true
       },
       {
         "name": "Жовтий",

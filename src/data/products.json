@@ -7040,7 +7040,8 @@
           "/products/ny22/zhovtyy-bilyy-1-349a.jpg",
           "/products/ny22/zhovtyy-bilyy-2-349a.jpg",
           "/products/ny22/zhovtyy-bilyy-3-349a.jpg"
-        ]
+        ],
+        "soldOut": true
       },
       {
         "name": "Синій",

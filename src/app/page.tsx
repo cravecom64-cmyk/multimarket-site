@@ -22,10 +22,11 @@ import { IconTruck, IconCard, IconReturn, IconShieldCheck } from "@/components/L
 // 06.12.2026 (Павел): ці гірлянди не показуємо в блоках головної (у каталозі лишаються),
 // а на їхні місця ставимо набори і бестселер Роса-нитку 50 м (3 з 4 оплачених у листопаді).
 const HOME_EXCLUDE = new Set(["ny24", "ny34", "ny10"]); // Кінський хвіст 640 LED, штора 3×3 192 LED, штора Роса 200 LED 3×2
-const HOME_PINS = ["bk56", "bk55", "ny21"]; // набір «Квартира», набір «Базовий», Роса-нитка 50 м 500 LED
+// 08.12.2026 (Павел): + бюджетні штори за 259 ₴ – 3×3 м 300 LED (ny54) і 3×2 м 200 LED (ny56)
+const HOME_PINS = ["bk56", "bk55", "ny21", "ny54", "ny56"]; // набір «Квартира», набір «Базовий», Роса-нитка 50 м 500 LED, штори
 
 const homePins = (): Product[] =>
-  HOME_PINS.map((id) => getAllProducts().find((p) => p.id === id)).filter((p): p is Product => !!p);
+  HOME_PINS.map((id) => getAllProducts().find((p) => p.id === id)).filter((p): p is Product => !!p && !p.isHidden);
 
 /** Прибирає виключені гірлянди; у «Акціях» закріплені товари стають першими (решта – у тому ж порядку). */
 function withHomePins(list: Product[], pinFirst: boolean): Product[] {

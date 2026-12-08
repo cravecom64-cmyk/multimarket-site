@@ -40,8 +40,8 @@ export default function ReturnsPage() {
             <li>Напиши нам у Telegram <a href="https://t.me/multimarket_support" target="_blank" rel="noopener noreferrer" className="text-[#229ED9] font-semibold">@multimarket_support</a> протягом 14 днів після отримання</li>
             <li>Ми надішлемо реквізити та інструкцію для повернення</li>
             <li>
-              Відправ товар Новою Поштою — гроші повернемо протягом 3 робочих
-              днів після отримання посилки
+              Відправ товар Новою Поштою — гроші повернемо протягом тижня
+              після отримання посилки
             </li>
           </ol>
         </div>

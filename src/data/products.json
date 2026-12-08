@@ -6703,7 +6703,8 @@
           "/products/ny20/multykolir-9-21b3.jpg"
         ],
         "wire": "Зелений",
-        "wireHex": "#2E7D32"
+        "wireHex": "#2E7D32",
+        "soldOut": true
       },
       {
         "name": "Білий",
@@ -8540,8 +8541,7 @@
           "/products/ny34/zhovtyy-3-49a2.jpg",
           "/products/ny34/zhovtyy-2-49a2.jpg",
           "/products/ny34/zhovtyy-1-49a2.jpg"
-        ],
-        "soldOut": true
+        ]
       },
       {
         "name": "Білий",

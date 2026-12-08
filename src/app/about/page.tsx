@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Footer } from "@/components/Footer";
+import { IconTruck, IconCard } from "@/components/LineIcons";
 
 // 08.12.2026 (Павел): новий текст «Про нас» – без TikTok, тестування, перевірки товарів,
 // накладних і повернення; дві плитки внизу.
@@ -13,8 +14,9 @@ export const metadata: Metadata = {
 };
 
 const TILES = [
-  { icon: "📦", text: "Доставка Новою Поштою по всій Україні" },
-  { icon: "💳", text: "−5% при оплаті онлайн" },
+  // лінійні іконки – як у блоці переваг на головній
+  { Icon: IconTruck, text: "Доставка Новою Поштою по всій Україні" },
+  { Icon: IconCard, text: "−5% при оплаті онлайн" },
 ];
 
 export default function AboutPage() {
@@ -41,7 +43,7 @@ export default function AboutPage() {
         <div className="grid grid-cols-2 gap-2 pt-1">
           {TILES.map((t) => (
             <div key={t.text} className="rounded-xl bg-gray-50 border border-gray-100 px-3 py-3 text-center">
-              <div className="text-[18px] leading-none">{t.icon}</div>
+              <t.Icon className="w-5 h-5 mx-auto text-[#B7832F]" />
               <div className="mt-1.5 text-[11px] font-semibold leading-snug text-gray-800">{t.text}</div>
             </div>
           ))}

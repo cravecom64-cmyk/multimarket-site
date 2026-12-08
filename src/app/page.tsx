@@ -45,7 +45,8 @@ const saleProducts = withHomePins(getHomepageSaleProducts(), true);
 const trustItems = [
   { Icon: IconTruck, title: "Відправка 1-3 дні", desc: "Новою Поштою по всій Україні" },
   { Icon: IconCard, title: "−5% за оплату онлайн", desc: "Або оплата при отриманні від 300₴" },
-  { Icon: IconReturn, title: "Повернення 14 днів", desc: "Без зайвих питань" },
+  // 08.12.2026 (Павел): без «14 днів» і «без зайвих питань», плитка веде на /returns
+  { Icon: IconReturn, title: "Обмін і повернення", desc: "", href: "/returns" },
   // 05.12.2026: замість «Перевіряємо кожен» — ми дропшип, товар відправляє постачальник.
   { Icon: IconShieldCheck, title: "Перевірені постачальники", desc: "Відправка зі складів в Україні" },
 ]
@@ -200,16 +201,25 @@ export default function HomePage() {
 
       {/* Trust Bar */}
       <div className="mx-3 mt-5 grid grid-cols-2 gap-2">
-        {trustItems.map((item, i) => (
-          <div
-            key={i}
-            className="bg-gray-50 rounded-lg p-3 text-center border border-gray-100"
-          >
-            <item.Icon className="w-5 h-5 mx-auto text-[#B7832F]" />
-            <div className="text-[10px] font-bold mt-1">{item.title}</div>
-            <div className="text-[9px] text-gray-400">{item.desc}</div>
-          </div>
-        ))}
+        {trustItems.map((item, i) => {
+          const body = (
+            <>
+              <item.Icon className="w-5 h-5 mx-auto text-[#B7832F]" />
+              <div className="text-[10px] font-bold mt-1">{item.title}</div>
+              {item.desc && <div className="text-[9px] text-gray-400">{item.desc}</div>}
+            </>
+          );
+          const cls = "bg-gray-50 rounded-lg p-3 text-center border border-gray-100";
+          return "href" in item && item.href ? (
+            <Link key={i} href={item.href} className={`${cls} block hover:bg-gray-100 transition-colors`}>
+              {body}
+            </Link>
+          ) : (
+            <div key={i} className={cls}>
+              {body}
+            </div>
+          );
+        })}
       </div>
 
       {/* Footer */}

@@ -6074,9 +6074,7 @@
         "title": "❓ Часті запитання",
         "body": "**Скільки режимів?**\n8 режимів світіння.\n\n**Чи працює від павербанка?**\nТак, живлення від USB 5 В.\n\n**Коли відправите?**\nВідправка Новою поштою за 1-3 дні. Повернути товар можна протягом 14 днів."
       }
-    ],
-    "isHidden": true,
-    "hiddenReason": "out_of_stock"
+    ]
   },
   {
     "id": "ny11",
@@ -7154,7 +7152,8 @@
           "/products/ny23/zhovtyy-bilyy-2-182f.jpg",
           "/products/ny23/zhovtyy-bilyy-3-182f.jpg",
           "/products/ny23/zhovtyy-bilyy-1-182f.jpg"
-        ]
+        ],
+        "soldOut": true
       },
       {
         "name": "Мультиколір",

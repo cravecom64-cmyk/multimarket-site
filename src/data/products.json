@@ -7159,8 +7159,7 @@
           "/products/ny23/zhovtyy-bilyy-2-182f.jpg",
           "/products/ny23/zhovtyy-bilyy-3-182f.jpg",
           "/products/ny23/zhovtyy-bilyy-1-182f.jpg"
-        ],
-        "soldOut": true
+        ]
       },
       {
         "name": "Мультиколір",
@@ -8541,7 +8540,8 @@
           "/products/ny34/zhovtyy-3-49a2.jpg",
           "/products/ny34/zhovtyy-2-49a2.jpg",
           "/products/ny34/zhovtyy-1-49a2.jpg"
-        ]
+        ],
+        "soldOut": true
       },
       {
         "name": "Білий",

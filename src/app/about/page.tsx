@@ -1,27 +1,20 @@
 import type { Metadata } from "next";
 import { Footer } from "@/components/Footer";
 
-// 08.12.2026 (Павел): новий текст «Про нас» – без TikTok, «тестування на котах» тощо.
+// 08.12.2026 (Павел): новий текст «Про нас» – без TikTok, тестування, перевірки товарів,
+// накладних і повернення; дві плитки внизу.
 export const metadata: Metadata = {
   title: "Про нас",
   description:
-    "Multimarket – світло для дому: аварійні лампи, павербанки, ліхтарі, гірлянди та новорічний декор від перевірених українських постачальників.",
+    "Multimarket – інтернет-магазин товарів для дому на кожен сезон: аварійні лампи, павербанки, ліхтарі, гірлянди та новорічний декор. Доставка Новою Поштою по всій Україні.",
   alternates: {
     canonical: "https://www.multi-market.com.ua/about",
   },
 };
 
-const HOW = [
-  "Беремо товари лише в перевірених українських постачальників зі складами в Україні.",
-  "Перш ніж додати товар, вивчаємо характеристики та відгуки покупців. Сумнівне не беремо.",
-  "Відправляємо Новою Поштою, номер накладної надсилаємо одразу.",
-  "Відповідаємо за кожне замовлення самі: обмін і повернення протягом 14 днів.",
-];
-
 const TILES = [
-  { icon: "✓", text: "Перевірені постачальники в Україні" },
-  { icon: "📦", text: "Відправка Новою Поштою" },
-  { icon: "↩️", text: "Повернення 14 днів" },
+  { icon: "📦", text: "Доставка Новою Поштою по всій Україні" },
+  { icon: "💳", text: "−5% при оплаті онлайн" },
 ];
 
 export default function AboutPage() {
@@ -35,27 +28,20 @@ export default function AboutPage() {
 
       <div className="px-4 py-6 text-[13px] text-gray-700 leading-relaxed space-y-4">
         <p>
-          Ми підбираємо речі, які рятують, коли вимикають світло, і ті, що
-          створюють свято вдома: аварійні лампи, павербанки, ліхтарі,
-          гірлянди та новорічний декор.
+          Multimarket – інтернет-магазин товарів для дому на кожен сезон.
+          Узимку – усе, що допомагає пережити відключення світла: аварійні
+          лампи, павербанки, ліхтарі. Перед святами – гірлянди та
+          новорічний декор.
+        </p>
+        <p>
+          Ми зібрали в одному місці речі, які справді знадобляться,
+          і описали їх так, щоб було легко обрати.
         </p>
 
-        <div>
-          <h2 className="font-extrabold text-gray-900 text-[14px] mb-2">Як ми працюємо</h2>
-          <ul className="space-y-2">
-            {HOW.map((t) => (
-              <li key={t} className="flex gap-2">
-                <span className="text-gray-400">–</span>
-                <span>{t}</span>
-              </li>
-            ))}
-          </ul>
-        </div>
-
-        <div className="grid grid-cols-3 gap-2 pt-1">
+        <div className="grid grid-cols-2 gap-2 pt-1">
           {TILES.map((t) => (
-            <div key={t.text} className="rounded-xl bg-gray-50 border border-gray-100 px-2 py-3 text-center">
-              <div className="text-[18px] leading-none font-bold text-emerald-600">{t.icon}</div>
+            <div key={t.text} className="rounded-xl bg-gray-50 border border-gray-100 px-3 py-3 text-center">
+              <div className="text-[18px] leading-none">{t.icon}</div>
               <div className="mt-1.5 text-[11px] font-semibold leading-snug text-gray-800">{t.text}</div>
             </div>
           ))}

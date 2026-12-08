@@ -6857,7 +6857,8 @@
           "/products/ny21/zhovtyy-zelenyy-1-308e.jpg",
           "/products/ny21/zhovtyy-zelenyy-2-308e.jpg",
           "/products/ny21/zhovtyy-zelenyy-3-308e.jpg"
-        ]
+        ],
+        "soldOut": true
       },
       {
         "name": "Синій",
@@ -7158,7 +7159,8 @@
           "/products/ny23/zhovtyy-bilyy-2-182f.jpg",
           "/products/ny23/zhovtyy-bilyy-3-182f.jpg",
           "/products/ny23/zhovtyy-bilyy-1-182f.jpg"
-        ]
+        ],
+        "soldOut": true
       },
       {
         "name": "Мультиколір",

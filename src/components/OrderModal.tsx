@@ -4,11 +4,8 @@ import Image from "next/image";
 import Link from "next/link";
 import { useState, useRef, useEffect } from "react";
 import { useCart } from "./CartProvider";
-import { trackPurchase, trackInitiateCheckout } from "@/lib/pixel";
-import {
-  trackPurchase as trackPurchaseGA4,
-  trackInitiateCheckout as trackInitiateCheckoutGA4,
-} from "@/lib/ga4";
+import { trackInitiateCheckout } from "@/lib/pixel";
+import { trackInitiateCheckout as trackInitiateCheckoutGA4 } from "@/lib/ga4";
 import { trackCheckoutEvent, getAttribution, getClientIdentifiers } from "@/lib/analytics";
 import { COD_MIN_TOTAL, codDeposit, codUnavailableReason, getPaymentSplit, type PayMode } from "@/lib/checkout";
 import { lineTotal, qualifiesFreeShipping, FREE_SHIPPING_FROM } from "@/lib/checkout";
@@ -213,7 +210,7 @@ export function OrderModal({ onClose }: OrderModalProps) {
   const split = getPaymentSplit(items, payMode);
   const { onlineAmount, codRemainder, isDeposit } = split;
   const fullSplit = getPaymentSplit(items, "full");
-  const [status, setStatus] = useState<"idle" | "sending" | "success" | "error">("idle");
+  const [status, setStatus] = useState<"idle" | "sending" | "error">("idle");
   const [errorMessage, setErrorMessage] = useState<string | null>(null);
   // Чи покупець вже вийшов з поля телефону хоч раз — щоб не показувати
   // помилку одразу при відкритті форми, коли поле ще порожнє.
@@ -457,63 +454,14 @@ export function OrderModal({ onClose }: OrderModalProps) {
         return;
       }
 
-      // Оплата при отриманні — Purchase шлемо в момент прийняття заявки,
-      // а не реальної оплати (для card-оплати перенесено на /order/success).
-      trackPurchase(
-        items.map((i) => ({
-          id: i.id,
-          name: i.name,
-          price: i.price,
-          quantity: i.quantity,
-          category: i.categoryName ?? i.category,
-        })),
-        totalPrice,
-        orderId
-      );
-      trackPurchaseGA4(
-        items.map((i) => ({
-          id: i.id,
-          name: i.name,
-          price: i.price,
-          quantity: i.quantity,
-          category: i.categoryName ?? i.category,
-        })),
-        totalPrice,
-        orderId
-      );
-      setStatus("success");
-      clearCart();
+      // 08.12.2026 (аудит фраз №10): гілку «Замовлення прийнято» (30 хвилин / SMS) прибрано –
+      // оплата лише онлайн (mono або WayForPay), обидві гілки вище завершуються редиректом.
     } catch {
       trackCheckoutEvent("checkout_error", "network");
       setErrorMessage("Не вдалося з'єднатися з сервером. Перевір інтернет і спробуй ще раз.");
       setStatus("error");
     }
   };
-
-  if (status === "success") {
-    return (
-      <div className="fixed inset-0 z-[80] overlay flex items-center justify-center p-4">
-        <div className="bg-white rounded-2xl p-8 max-w-sm w-full text-center shadow-2xl">
-          <div className="text-5xl mb-4">✅</div>
-          <div className="text-lg font-extrabold mb-2">Замовлення прийнято!</div>
-          <div className="text-sm text-gray-500 mb-1">
-            {form.confirmCall
-              ? "Ми зв'яжемося з тобою протягом 30 хвилин для підтвердження."
-              : "Обробимо без дзвінка — якщо щось потрібно уточнити, напишемо в SMS."}
-          </div>
-          <div className="text-xs text-gray-400 mb-6">
-            Відправка Новою Поштою · Оплата при отриманні
-          </div>
-          <button
-            onClick={onClose}
-            className="bg-emerald-500 text-white px-8 py-3 rounded-xl font-bold"
-          >
-            Супер!
-          </button>
-        </div>
-      </div>
-    );
-  }
 
   return (
     <div className="fixed inset-0 z-[80] overlay flex items-end sm:items-center justify-center">
@@ -686,7 +634,7 @@ export function OrderModal({ onClose }: OrderModalProps) {
                   </span>
                 </span>
                 <span className="block text-[11px] text-gray-500">
-                  Швидше обробимо і відправимо замовлення
+                  −5% · Apple Pay, Google Pay, картка
                 </span>
               </span>
               <span

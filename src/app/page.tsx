@@ -17,7 +17,7 @@ import { getVisibleBundles } from "@/lib/products";
 // 05.12.2026: «Готові набори на відключення від N ₴» — ціна з каталогу (найдешевший видимий набір)
 const setsMin = getVisibleBundles("blackout")[0]?.price;
 const setsFrom = setsMin ? setsMin.toLocaleString("uk-UA").replace(/[\s\u00A0\u202F]/g, "\u00A0") : null;
-import { IconTruck, IconCard, IconReturn, IconShieldCheck } from "@/components/LineIcons";
+import { IconTruck, IconCard, IconReturn, IconBox } from "@/components/LineIcons";
 
 // 06.12.2026 (Павел): ці гірлянди не показуємо в блоках головної (у каталозі лишаються),
 // а на їхні місця ставимо набори і бестселер Роса-нитку 50 м (3 з 4 оплачених у листопаді).
@@ -47,8 +47,8 @@ const trustItems = [
   { Icon: IconCard, title: "−5% за оплату онлайн", desc: "Або оплата при отриманні від 300₴" },
   // 08.12.2026 (Павел): без «14 днів» і «без зайвих питань», плитка веде на /returns
   { Icon: IconReturn, title: "Обмін і повернення", desc: "", href: "/returns" },
-  // 05.12.2026: замість «Перевіряємо кожен» — ми дропшип, товар відправляє постачальник.
-  { Icon: IconShieldCheck, title: "Перевірені постачальники", desc: "Відправка зі складів в Україні" },
+  // 08.12.2026 (аудит фраз №7): замість «Перевірені постачальники»
+  { Icon: IconBox, title: "Безкоштовна доставка", desc: "від 2 000 ₴" },
 ]
 
 export default function HomePage() {
@@ -96,9 +96,6 @@ export default function HomePage() {
             Всі акції →
           </Link>
         </div>
-        <p className="text-[11px] text-gray-400 mt-0.5">
-          Встигни поки є. Кількість обмежена.
-        </p>
         <InfiniteScrollRow
           items={saleProducts}
           keyFn={(product) => product.id}
@@ -150,8 +147,7 @@ export default function HomePage() {
 
       {/* Топ продажів */}
       <section className="mt-7 px-4">
-        <h2 className="home-h2">Найпопулярніше</h2>
-        <p className="text-[11px] text-gray-400 mt-0.5">Обирають найчастіше</p>
+        <h2 className="home-h2">Рекомендуємо</h2>
         <div className="grid grid-cols-2 gap-2.5 mt-2.5">
           {topProducts.map((product, i) => (
             <ProductCard

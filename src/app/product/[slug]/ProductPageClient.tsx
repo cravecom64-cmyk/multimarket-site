@@ -106,7 +106,7 @@ export function ProductPageClient() {
         <div className="mt-4 rounded-xl bg-gray-50 border border-gray-100 px-4 py-4 text-center">
           <div className="text-base font-bold">Цей товар тимчасово недоступний</div>
           <div className="text-[13px] text-gray-500 mt-1">
-            Можливо, він закінчився у постачальника або ми його оновлюємо.
+            Зараз цього товару немає в наявності.
           </div>
         </div>
         {hiddenAlternatives.length > 0 && (

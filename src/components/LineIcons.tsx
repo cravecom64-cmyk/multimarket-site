@@ -12,6 +12,10 @@ export const IconCard = ({ className }: P) => (
 export const IconReturn = ({ className }: P) => (
   <svg {...base} className={className}><path d="M9 7 5 11l4 4" /><path d="M5 11h9a5 5 0 0 1 0 10h-3" /></svg>
 );
+// 08.12.2026: коробка – «Безкоштовна доставка від 2 000 ₴» у блоці переваг
+export const IconBox = ({ className }: P) => (
+  <svg {...base} className={className}><path d="M12 3 4 7v10l8 4 8-4V7z" /><path d="m4 7 8 4 8-4M12 11v10" /></svg>
+);
 export const IconShieldCheck = ({ className }: P) => (
   <svg {...base} className={className}><path d="M12 3 5 6v5c0 4.5 3 8 7 10 4-2 7-5.5 7-10V6z" /><path d="m9 12 2 2 4-4" /></svg>
 );

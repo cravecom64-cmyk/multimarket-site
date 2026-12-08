@@ -172,7 +172,7 @@ function SuccessContent() {
         <div className="text-5xl mb-4">🕐</div>
         <div className="text-xl font-extrabold mb-2">Оплата обробляється</div>
         <div className="text-sm text-gray-500 mb-6">
-          Це займає лічені хвилини. Ми напишемо тобі, щойно платіж підтвердиться.
+          Це займає лічені хвилини. Щойно платіж підтвердиться, замовлення піде в роботу.
         </div>
         <Link href="/" className="bg-emerald-500 text-white px-8 py-3 rounded-xl font-bold inline-block">
           На головну

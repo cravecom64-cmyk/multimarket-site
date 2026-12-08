@@ -76,6 +76,7 @@ export default function ReturnsPage() {
             Без акту при отриманні ми не зможемо компенсувати пошкодження,
             спричинені перевізником.
           </p>
+          <p className="mt-2">Для окремих товарів умови вказані в картці товару.</p>
         </div>
 
         <p className="bg-gray-50 rounded-xl px-4 py-3">

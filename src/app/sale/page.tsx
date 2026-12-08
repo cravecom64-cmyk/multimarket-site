@@ -23,8 +23,6 @@ export default function SalePage() {
         </h1>
         <p className="text-[11px] text-white/80 mt-2 leading-relaxed relative">
           {products.length} товарів зі знижкою прямо зараз.
-          <br />
-          Кількість обмежена.
         </p>
       </div>
 

@@ -12,7 +12,7 @@ export interface LandingConfig {
   heroSubtitle: string;
   problem: string;
   solution: string;
-  socialProof: string;
+  socialProof?: string;
   faq: LandingFaq[];
   bundleWith: string[];
   urgency: string;

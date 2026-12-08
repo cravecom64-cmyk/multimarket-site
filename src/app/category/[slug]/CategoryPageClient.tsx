@@ -10,6 +10,7 @@ import Image from "next/image";
 import { getProductsByCategory, categories, getCrossSellProducts, isBundle, getBundleComponents, bundleSeparateTotal, bundleShortName } from "@/lib/products";
 import { usePopularityMap, rankProducts } from "@/lib/popularityClient";
 import { renderDetailBody } from "@/lib/detailBody";
+import { FREE_SHIPPING_FROM } from "@/lib/checkout";
 import categoryGuides from "@/data/category-guides.json";
 
 type CategoryGuide = { title: string; sections: { title: string; body: string }[] };
@@ -147,7 +148,7 @@ export function CategoryPageClient() {
       {sets.length > 0 && (
         <section id="nabory" className="px-3 mt-4 scroll-mt-28">
           <h2 className="text-[15px] font-extrabold">Готові набори</h2>
-          <p className="text-[11px] text-gray-500 mt-0.5">Усе потрібне на відключення однією посилкою – дешевше, ніж окремо</p>
+          <p className="text-[13px] text-gray-700 mt-0.5 leading-snug">Усе потрібне на відключення однією посилкою – дешевше, ніж окремо</p>
           <div className="mt-2.5 flex flex-col gap-2.5">
             {sets.map((b) => {
               const sep = bundleSeparateTotal(b);
@@ -155,6 +156,12 @@ export function CategoryPageClient() {
                 <Link key={b.id} href={`/product/${b.slug}`} className="flex gap-3 rounded-xl border border-gray-100 bg-gray-50 p-2.5">
                   <div className="relative w-24 h-24 flex-shrink-0 rounded-lg overflow-hidden bg-white">
                     {b.image && <Image src={b.image} alt={b.name} fill sizes="96px" className="object-cover" />}
+                    {/* 08.12.2026 (Павел): економія – бейджем на фото, у гривнях */}
+                    {sep > b.price && (
+                      <span className="absolute top-1 left-1 rounded-md bg-emerald-600 px-1.5 py-0.5 text-[11px] font-extrabold leading-none text-white whitespace-nowrap">
+                        {`−${sep - b.price}\u00A0₴`}
+                      </span>
+                    )}
                   </div>
                   <div className="flex-1 min-w-0">
                     <div className="text-[13px] font-extrabold leading-tight">{bundleShortName(b)}</div>
@@ -165,10 +172,11 @@ export function CategoryPageClient() {
                     <div className="mt-1.5 flex items-baseline gap-2 flex-wrap">
                       <span className="text-[16px] font-black text-red-500">{b.price}₴</span>
                       {sep > b.price && (
-                        <>
-                          <span className="text-[11px] text-gray-400">Окремо: <span className="line-through">{sep}₴</span></span>
-                          <span className="text-[11px] font-bold text-emerald-700">Економія {sep - b.price}₴</span>
-                        </>
+                        <span className="text-[11px] text-gray-400">Окремо: <span className="line-through">{sep}₴</span></span>
+                      )}
+                      {/* 08.12.2026: набір від 2 000 ₴ – доставка безкоштовна (поріг – до знижки) */}
+                      {b.price >= FREE_SHIPPING_FROM && (
+                        <span className="text-[11px] font-bold text-emerald-700 whitespace-nowrap">🚚 Безкоштовна доставка</span>
                       )}
                     </div>
                   </div>

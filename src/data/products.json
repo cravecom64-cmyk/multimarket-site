@@ -10686,5 +10686,70 @@
     ],
     "categoryName": "Новорічні товари",
     "searchKeywords": "гірлянда штора водоспад 3х3, 480 led, usb, на вікно"
+  },
+  {
+    "id": "ny56",
+    "name": "Гірлянда-штора 3×2 м, 200 LED, від USB, з пультом",
+    "slug": "girlyanda-shtora-3x2m-200-led-usb",
+    "emoji": "🎄",
+    "image": "/products/ny56/bilyy-1-c2fe.jpg",
+    "colors": [
+      {
+        "name": "Білий",
+        "hex": "#F5F5F0",
+        "image": "/products/ny56/bilyy-1-c2fe.jpg",
+        "images": [
+          "/products/ny56/bilyy-1-c2fe.jpg",
+          "/products/ny56/bilyy-2-c2fe.jpg"
+        ]
+      },
+      {
+        "name": "Теплий білий",
+        "hex": "#FFD27A",
+        "image": "/products/ny56/teplyy-bilyy-1-c2fe.jpg",
+        "images": [
+          "/products/ny56/teplyy-bilyy-1-c2fe.jpg",
+          "/products/ny56/teplyy-bilyy-2-c2fe.jpg",
+          "/products/ny56/teplyy-bilyy-3-c2fe.jpg",
+          "/products/ny56/teplyy-bilyy-4-c2fe.jpg"
+        ]
+      }
+    ],
+    "price": 259,
+    "specs": {
+      "Розмір": "3 × 2 м",
+      "Живлення": "USB",
+      "Керування": "пульт",
+      "Кількість LED": "200 шт"
+    },
+    "badges": [
+      "🎄 Новинка"
+    ],
+    "rating": 0,
+    "season": "Осінь-Зима",
+    "buyPrice": 165,
+    "category": "newyear",
+    "features": [
+      "3×2 м – під звичайне вікно",
+      "200 LED",
+      "Живлення від USB: адаптер, ноутбук або павербанк",
+      "Пульт у комплекті",
+      "Білий або теплий білий"
+    ],
+    "oldPrice": 339,
+    "shortDesc": "Штора 3×2 м: 200 LED на тонких нитках під звичайне вікно. Від USB, з пультом. Білий або теплий білий.",
+    "usageTips": [
+      "Почепи штору на карниз прозорими кліпсами або гачками",
+      "Перевір гірлянду ввімкненою, перш ніж вішати"
+    ],
+    "orderCount": 0,
+    "description": "Компактна світлова штора 3×2 метри – під стандартне вікно, арку чи стіну над ліжком. 200 LED на тонких нитках.\n\nЖивлення від USB: від адаптера, ноутбука чи павербанка, тож розетка біля вікна не обовʼязкова. Пульт у комплекті.",
+    "reviewCount": 0,
+    "safetyNotes": [
+      "Не тягни за нитки – тримай за верхню смугу",
+      "Вимикай гірлянду, коли йдеш з дому або лягаєш спати"
+    ],
+    "categoryName": "Новорічні товари",
+    "searchKeywords": "гірлянда штора 3х2, 200 led, usb з пультом, на вікно"
   }
 ]

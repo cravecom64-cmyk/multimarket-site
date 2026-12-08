@@ -38,6 +38,16 @@ export default function ContactsPage() {
         <p className="text-[12px] text-gray-500">
           Щоб ми швидше допомогли, вкажи номер замовлення.
         </p>
+        {/* 08.12.2026 (Павел): дані продавця – як у публічній оферті (/terms) */}
+        <div className="border-t border-gray-100 pt-4 text-[12px] text-gray-600 leading-relaxed">
+          <div className="font-extrabold text-gray-900 text-[13px] mb-1">Дані продавця</div>
+          Продавець: ФОП Лата Тетяна Олександрівна
+          <br />
+          РНОКПП / ЄДРПОУ: 3579903289
+          <br />
+          Адреса реєстрації: Україна, Запорізька обл., Запорізький р‑н,
+          с. Михайлівка, вул. Степова, буд. 21
+        </div>
       </div>
       <Footer />
     </>

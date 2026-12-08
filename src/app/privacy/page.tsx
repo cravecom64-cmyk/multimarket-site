@@ -109,9 +109,15 @@ export default function PrivacyPage() {
           </p>
         </div>
 
-        <p className="text-[11px] text-gray-400 border-t border-gray-100 pt-4">
-          Продавець: [ПІБ ФОП / назва ТОВ], РНОКПП або ЄДРПОУ [номер],
-          адреса реєстрації [адреса] — реквізити уточнюються.
+        <p className="text-[11px] text-gray-500 border-t border-gray-100 pt-4">
+          Продавець: ФОП Лата Тетяна Олександрівна
+          <br />
+          РНОКПП / ЄДРПОУ: 3579903289
+          <br />
+          Адреса реєстрації: Україна, Запорізька обл., Запорізький р‑н,
+          с. Михайлівка, вул. Степова, буд. 21
+          <br />
+          Зв&apos;язок: Telegram <a href="https://t.me/multimarket_support" target="_blank" rel="noopener noreferrer" className="text-[#229ED9] font-semibold">@multimarket_support</a>
         </p>
       </div>
 

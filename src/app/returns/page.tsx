@@ -37,7 +37,7 @@ export default function ReturnsPage() {
             Як повернути
           </div>
           <ol className="list-decimal list-inside space-y-1.5">
-            <li>Напиши нам протягом 14 днів після отримання</li>
+            <li>Напиши нам у Telegram <a href="https://t.me/multimarket_support" target="_blank" rel="noopener noreferrer" className="text-[#229ED9] font-semibold">@multimarket_support</a> протягом 14 днів після отримання</li>
             <li>Ми надішлемо реквізити та інструкцію для повернення</li>
             <li>
               Відправ товар Новою Поштою — гроші повернемо протягом 3 робочих

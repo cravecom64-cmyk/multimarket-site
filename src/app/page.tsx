@@ -44,7 +44,7 @@ const saleProducts = withHomePins(getHomepageSaleProducts(), true);
 
 const trustItems = [
   { Icon: IconTruck, title: "Відправка 1-3 дні", desc: "Новою Поштою по всій Україні" },
-  { Icon: IconCard, title: "−5% за оплату онлайн", desc: "Або оплата при отриманні від 300₴" },
+  { Icon: IconCard, title: "−5% за оплату онлайн", desc: "Або 100 ₴ зараз, решту – на пошті" },
   // 08.12.2026 (Павел): без «14 днів» і «без зайвих питань», плитка веде на /returns
   { Icon: IconReturn, title: "Обмін і повернення", desc: "", href: "/returns" },
   // 08.12.2026 (аудит фраз №7): замість «Перевірені постачальники»

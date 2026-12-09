@@ -634,7 +634,7 @@ export function OrderModal({ onClose }: OrderModalProps) {
                   </span>
                 </span>
                 <span className="block text-[11px] text-gray-500">
-                  −5% · Apple Pay, Google Pay, картка
+                  Apple Pay, Google Pay, картка
                 </span>
               </span>
               <span

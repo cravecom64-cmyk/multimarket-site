@@ -7594,7 +7594,8 @@
           "/products/ny26/zhovtyy-chornyy-2-3fab.jpg",
           "/products/ny26/zhovtyy-chornyy-3-3fab.jpg",
           "/products/ny26/zhovtyy-chornyy-1-3fab.jpg"
-        ]
+        ],
+        "soldOut": true
       },
       {
         "name": "Мультиколір",

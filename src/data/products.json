@@ -8542,7 +8542,8 @@
           "/products/ny34/zhovtyy-3-49a2.jpg",
           "/products/ny34/zhovtyy-2-49a2.jpg",
           "/products/ny34/zhovtyy-1-49a2.jpg"
-        ]
+        ],
+        "soldOut": true
       },
       {
         "name": "Білий",

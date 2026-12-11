@@ -7235,7 +7235,8 @@
           "/products/ny23/syniy-chornyy-2-182f.jpg",
           "/products/ny23/syniy-chornyy-3-182f.jpg",
           "/products/ny23/syniy-chornyy-1-182f.jpg"
-        ]
+        ],
+        "soldOut": true
       }
     ],
     "price": 839,

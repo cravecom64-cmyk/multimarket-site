@@ -9488,7 +9488,8 @@
           "/products/ny42/bilyy-chornyy-2-83a9.jpg",
           "/products/ny42/bilyy-chornyy-3-83a9.jpg",
           "/products/ny42/bilyy-chornyy-4-83a9.jpg"
-        ]
+        ],
+        "soldOut": true
       },
       {
         "name": "Мультиколір",
@@ -10281,7 +10282,9 @@
       "Вимикай гірлянду, коли йдеш з дому або лягаєш спати"
     ],
     "categoryName": "Новорічні товари",
-    "searchKeywords": "гірлянда роса 100 м, роса 1000 led, гірлянда usb з пультом, мультиколір, гирлянда роса 100м"
+    "searchKeywords": "гірлянда роса 100 м, роса 1000 led, гірлянда usb з пультом, мультиколір, гирлянда роса 100м",
+    "isHidden": true,
+    "hiddenReason": "out_of_stock"
   },
   {
     "id": "ny49",
@@ -10330,7 +10333,9 @@
       "Вимикай гірлянду, коли йдеш з дому або лягаєш спати"
     ],
     "categoryName": "Новорічні товари",
-    "searchKeywords": "гірлянда роса 60 м, роса 600 led, гірлянда usb з пультом, мультиколір"
+    "searchKeywords": "гірлянда роса 60 м, роса 600 led, гірлянда usb з пультом, мультиколір",
+    "isHidden": true,
+    "hiddenReason": "out_of_stock"
   },
   {
     "id": "ny50",

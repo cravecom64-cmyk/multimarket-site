@@ -7343,7 +7343,8 @@
           "/products/ny24/multykolir-1-e0e3.jpg",
           "/products/ny24/multykolir-2-e0e3.jpg",
           "/products/ny24/multykolir-3-e0e3.jpg"
-        ]
+        ],
+        "soldOut": true
       },
       {
         "name": "Синій",

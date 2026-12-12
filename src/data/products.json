@@ -3981,7 +3981,9 @@
       "bk44",
       "bk37"
     ],
-    "categoryName": "Блекаут"
+    "categoryName": "Блекаут",
+    "isHidden": true,
+    "hiddenReason": "out_of_stock"
   },
   {
     "id": "bk44",
@@ -8897,7 +8899,8 @@
           "/products/ny37/bilyy-3-3cba.jpg",
           "/products/ny37/bilyy-4-3cba.jpg",
           "/products/ny37/bilyy-5-3cba.jpg"
-        ]
+        ],
+        "soldOut": true
       }
     ],
     "price": 4529,

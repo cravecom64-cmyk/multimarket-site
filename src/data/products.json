@@ -9493,7 +9493,8 @@
           "/products/ny42/bilyy-chornyy-2-83a9.jpg",
           "/products/ny42/bilyy-chornyy-3-83a9.jpg",
           "/products/ny42/bilyy-chornyy-4-83a9.jpg"
-        ]
+        ],
+        "soldOut": true
       },
       {
         "name": "Мультиколір",
